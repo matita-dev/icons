@@ -851,6 +851,7 @@ const SRC = {
   'trees': 'forest woods nature',
   'warehouse': 'storage depot logistics stock',
   'wind-arrow-down': 'downdraft weather',
+  'handshake': 'agreement deal partnership contract meeting greeting hire',
 };
 
 export const KEYWORDS = Object.fromEntries(Object.entries(SRC).map(([n, s]) => [n, s.split(/\s+/)]));
