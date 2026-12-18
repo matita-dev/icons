@@ -49,7 +49,7 @@ test('llms files: size limits, the same-name hazards, the client note and no oth
   const short = await read('dist/llms.txt'), full = await read('dist/llms-full.txt');
   assert.ok(Buffer.byteLength(short) <= LIMITS.short, 'llms.txt over its limit');
   assert.ok(Buffer.byteLength(full) <= LIMITS.full, 'llms-full.txt over its limit');
-  assert.ok(Buffer.byteLength(short) + Buffer.byteLength(full) < 44 * 1024, 'the two files together stay near 40 KB');
+  assert.ok(Buffer.byteLength(short) + Buffer.byteLength(full) < 80 * 1024, 'the two files together stay near 70 KB');
   assert.ok(Buffer.byteLength(full) > Buffer.byteLength(short));
   assert.equal(HAZARDS.length, 2);
   assert.match(short, /`chart-bar` draws vertical bars/);

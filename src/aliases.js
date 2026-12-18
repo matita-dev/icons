@@ -62,7 +62,6 @@ export const ALIASES = {
   'user-round-minus': 'user-minus',
   'user-round-plus': 'user-plus',
   'user-round-x': 'user-x',
-  'users-round': 'users',
   'volume-off': 'volume-x',
   'wallet-minimal': 'wallet',
   'waves-horizontal': 'waves',
@@ -191,7 +190,6 @@ export const APPROXIMATE_ALIASES = [
   'user-round-x',
   'user-x-2',
   'users-2',
-  'users-round',
   'wallet-2',
   'wallet-minimal',
 ];
