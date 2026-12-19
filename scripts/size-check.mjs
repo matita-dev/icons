@@ -26,6 +26,13 @@ for (const [entry, budget] of Object.entries(BUDGET)) {
     console.log(`${ok ? 'ok  ' : 'FAIL'} ${entry} ${kind} (${name}): ${raw} B min, ${gz} B gzip, budget ${budget} B`);
   }
 }
+// The config entry has no icons: guard one named import (resolveConfig) the same way. Budget is raw minified bytes.
+{
+  const out = await bundle(`import { resolveConfig } from './esm/config.js'; console.log(resolveConfig);`);
+  const raw = Buffer.byteLength(out), budget = 9000;
+  if (raw > budget) failed = true;
+  console.log(`${raw <= budget ? 'ok  ' : 'FAIL'} ./esm/config.js named import (resolveConfig): ${raw} B min, ${gzipSync(out).length} B gzip, budget ${budget} B`);
+}
 if (failed) {
   console.error('Bundle-size budget exceeded: a single icon import grew. Check tree-shaking (sideEffects, re-exports).');
   process.exit(1);

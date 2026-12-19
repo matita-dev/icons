@@ -24,6 +24,9 @@ Run in `icons/` on a branch from an up-to-date `main`:
 - [ ] `npm run release-check` (`scripts/release-check.mjs`): package version, both lockfile versions, the top
       CHANGELOG heading (dated) and the README `set.png?v=` all agree. Run it before tagging (step 7) and again after
       the release PR is merged; it exits non-zero with one line per failed check.
+- [ ] No public name removed since the last release: `npm pack @matita/icons@<previous>`, unpack it, then
+      `node scripts/release-check.mjs --prev=<unpacked package folder>` (the folder with its `package.json`). It fails on
+      a removed `exports` entry, export name, glyph, alias or reserved JSON field; adding is fine.
 - [ ] No other icon set or library is named anywhere (code, docs, comments, package.json, commit messages).
 
 ## Steps

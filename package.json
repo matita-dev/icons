@@ -36,6 +36,12 @@
       ],
       "engine": [
         "./dist/esm/engine.d.ts"
+      ],
+      "config": [
+        "./dist/esm/config.d.ts"
+      ],
+      "config-css": [
+        "./dist/esm/config-css.d.ts"
       ]
     }
   },
@@ -57,6 +63,14 @@
     "./engine": {
       "types": "./dist/esm/engine.d.ts",
       "default": "./dist/esm/engine.js"
+    },
+    "./config": {
+      "types": "./dist/esm/config.d.ts",
+      "default": "./dist/esm/config.js"
+    },
+    "./config-css": {
+      "types": "./dist/esm/config-css.d.ts",
+      "default": "./dist/esm/config-css.js"
     },
     "./icons/*.svg": "./dist/svg/*.svg",
     "./pencil/*.svg": "./dist/svg-pencil/*.svg",

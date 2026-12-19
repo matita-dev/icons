@@ -60,6 +60,10 @@ await write(dist('esm/defs.js'), banner + await readFile(src('defs.js'), 'utf8')
 await write(dist('esm/aliases.js'), banner + await readFile(src('aliases.js'), 'utf8'));
 await write(dist('esm/mirror.js'), banner + await readFile(src('mirror.js'), 'utf8'));
 await write(dist('esm/keywords.js'), banner + await readFile(src('keywords.js'), 'utf8'));
+await write(dist('esm/config.js'), banner + await readFile(src('config.js'), 'utf8'));
+await write(dist('esm/config.d.ts'), await readFile(src('config.d.ts'), 'utf8'));
+await write(dist('esm/config-css.js'), banner + await readFile(src('config-css.js'), 'utf8'));
+await write(dist('esm/config-css.d.ts'), await readFile(src('config-css.d.ts'), 'utf8'));
 await write(dist('esm/random.js'), banner + await readFile(src('random.js'), 'utf8'));
 await write(dist('esm/pencil.js'), banner + await readFile(src('pencil.js'), 'utf8'));
 await write(dist('esm/engine.js'), banner + await readFile(src('sketchify.js'), 'utf8'));
@@ -167,7 +171,8 @@ export interface SketchIconProps extends Omit<React.SVGProps<SVGSVGElement>, 're
 }
 export type SketchIconComponent = React.ForwardRefExoticComponent<SketchIconProps & React.RefAttributes<SVGSVGElement>>;
 export declare const SketchIconContext: React.Context<Pick<SketchIconProps, 'size' | 'color' | 'strokeWidth' | 'pencil' | 'rough'>>;
-export declare function SketchIconProvider(props: Pick<SketchIconProps, 'size' | 'color' | 'strokeWidth' | 'pencil' | 'rough'> & { children?: React.ReactNode }): React.JSX.Element;
+/** Defaults for the icons below it. Lowest to highest priority: the provider above, \`config\` (only its \`icons\` part is read), these props. Props on an icon win over all. */
+export declare function SketchIconProvider(props: Pick<SketchIconProps, 'size' | 'color' | 'strokeWidth' | 'pencil' | 'rough'> & { config?: import('../esm/config.js').MatitaConfig; children?: React.ReactNode }): React.JSX.Element;
 export declare function createSketchIcon(icon: SketchIconData): SketchIconComponent;
 export declare const SketchIcon: React.ForwardRefExoticComponent<SketchIconProps & { name: SketchIconName; seed?: number; /** 0 = exact shapes, 1 = the full hand (default) */ wobble?: number } & React.RefAttributes<SVGSVGElement>> & {
   names: SketchGlyphName[];

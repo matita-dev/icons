@@ -50,9 +50,9 @@ Plain files: `@matita/icons/icons/<name>.svg`, `@matita/icons/pencil/<name>.svg`
 
 `@matita/icons/pencil.css` also sets the icons' default layout (`display:inline-block; flex:none`) at zero specificity, so your own classes (`hidden`, `block`, `shrink`) still win. Without that import, icons use browser defaults: add `shrink-0` (and `min-w-0` on the text beside them) in flex rows.
 
-## Use Matita in shadcn/ui
+## Use Matita in component-kit projects
 
-`@matita/icons/shadcn` exports 337 components named exactly like the icon names the shadcn CLI writes into the components it installs (`ChevronDownIcon`, `CheckIcon`, `Loader2Icon`), and every one of those is also exported as the bare name (`ChevronDown`, `Check`, `Loader2`), which is what the older styles import. Each one draws a Matita glyph or one of its alternate names, forwards its `ref`, and passes `className`, `data-icon`, `data-slot` and `aria-*` to the `<svg>`. Every name the base, radix and aria component sets use resolves to a drawing: nothing is stubbed.
+`@matita/icons/shadcn` exports 337 components named exactly like the icon names a copy-paste component kit's CLI writes into the components it installs (`ChevronDownIcon`, `CheckIcon`, `Loader2Icon`), and every one of those is also exported as the bare name (`ChevronDown`, `Check`, `Loader2`), which is what the older styles import. Each one draws a Matita glyph or one of its alternate names, forwards its `ref`, and passes `className`, `data-icon`, `data-slot` and `aria-*` to the `<svg>`. Every name the base, radix and aria component sets use resolves to a drawing: nothing is stubbed.
 
 ```sh
 npm i @matita/icons
@@ -75,9 +75,9 @@ grep -rl 'from "<package the CLI imported>"' components hooks | xargs sed -i 's#
 
 Check the result with your type checker: a name that is not exported is an error, never a silent fallback. This works for the base, radix and aria component sets (the `nova`, `vega`, `maia`, `lyra`, `mira`, `luma`, `sera` and `rhea` presets). The `new-york-v4` and legacy styles import their icon package directly in every file, so no `iconLibrary` value reaches them; for those, alias that package name to `@matita/icons/shadcn` in your bundler (`resolve.alias` in Vite, `turbopack.resolveAlias` and `webpack` aliases in Next.js, `paths` for TypeScript), which is a stop-gap rather than a supported route. It was checked against every component of those styles and the sidebar, login, signup, otp and calendar blocks: all icon names resolve, in a Vite build and in a webpack 5 build, with only the icons you use ending up in the bundle (in webpack alias the exact name, `"<package>$"`, so sub-paths are left alone). Two caveats: a TypeScript `import type { <icon type> }` from that package has no counterpart here (bundlers erase it, but the type checker will flag it; use `SketchIconComponent` from `@matita/icons/react` instead), and the legacy `default` style's `input-otp` imports a `Dot` icon that Matita has no glyph for yet.
 
-**Defaults.** The shadcn components size their icons with CSS (`size-4` and friends), which wins over the `width` and `height` attributes, so the fallback size only matters for an icon you use bare: it is 24 here (16 for the other entries). The stroke is the usual 1.6; for a heavier line pass `strokeWidth={2}` or wrap the app once in `<SketchIconProvider strokeWidth={2}>` (from `@matita/icons/react`; a `size` there overrides the 24 as well). No provider is required.
+**Defaults.** The installed components size their icons with CSS (`size-4` and friends), which wins over the `width` and `height` attributes, so the fallback size only matters for an icon you use bare: it is 24 here (16 for the other entries). The stroke is the usual 1.6; for a heavier line pass `strokeWidth={2}` or wrap the app once in `<SketchIconProvider strokeWidth={2}>` (from `@matita/icons/react`; a `size` there overrides the 24 as well). No provider is required.
 
-**CSS.** The entry does not import any CSS, so it works in a bundler without CSS support and in Node. Every module in the React and shadcn entries starts with the `"use client"` directive, so in a Next.js App Router server component you can import an icon directly; it renders as a client component, and the props you pass must be serializable. That means icons use browser defaults for `display` and `flex`, which is what the shadcn components expect (they set `shrink-0` and sizing themselves, and toggle icons with `hidden` and `inline`, which work because the renderer sets no inline `display`). Import `@matita/icons/pencil.css` once if you want Matita's inline-block and no-shrink defaults for icons in your own markup, or the paper grain of the pencil variant.
+**CSS.** The entry does not import any CSS, so it works in a bundler without CSS support and in Node. Every module in the React and components entries starts with the `"use client"` directive, so in a Next.js App Router server component you can import an icon directly; it renders as a client component, and the props you pass must be serializable. That means icons use browser defaults for `display` and `flex`, which is what those components expect (they set `shrink-0` and sizing themselves, and toggle icons with `hidden` and `inline`, which work because the renderer sets no inline `display`). Import `@matita/icons/pencil.css` once if you want Matita's inline-block and no-shrink defaults for icons in your own markup, or the paper grain of the pencil variant.
 
 ## Use with AI coding assistants
 
@@ -98,7 +98,7 @@ This project uses `@matita/icons` (ESM only, 24 grid, `currentColor`).
 - Optional: `import '@matita/icons/pencil.css'` once, for paper grain on the `pencil` variant and for `inline-block` / no-shrink defaults.
 - ESM only, no CommonJS build. `require()` of the package works on Node 20.19+ and 22.12+ (older Node needs `import`). Jest's default setup does not transform `node_modules`, so a CommonJS Jest project fails with `Unexpected token 'export'`: run Jest in ESM mode, or transform the package with a project-wide Babel config (`babel.config.json` with a preset such as `@babel/preset-env`; a `.babelrc` does not reach `node_modules`) plus `transformIgnorePatterns: ['/node_modules/(?!@matita/)']`. Plain SVG files are in `@matita/icons/icons/<name>.svg`, with a sprite at `@matita/icons/sprite.svg`.
 - Do not copy SVG paths into the code. Do not add fills: the icons are strokes.
-- The React and shadcn entries carry the `"use client"` directive, so an icon can be imported in a Next.js App Router server component and renders as a client component. Pass serializable props (numbers, strings), not functions.
+- The React and components entries carry the `"use client"` directive, so an icon can be imported in a Next.js App Router server component and renders as a client component. Pass serializable props (numbers, strings), not functions.
 ```
 
 Per-tool notes are in [docs/ai-instructions.md](https://github.com/matita-dev/icons/blob/main/docs/ai-instructions.md). The package ships `dist/llms.txt` (a short guide: when to use, imports, props, look-alike warnings, every glyph name) and `dist/llms-full.txt` (the same plus keywords per glyph and the alternate-name table, about 30 KB); import them as `@matita/icons/llms.txt` and `@matita/icons/llms-full.txt`. [matita.dev/llms.txt](https://matita.dev/llms.txt) serves the short guide on the web, and [matita.dev/icons.json](https://matita.dev/icons.json) lists every icon with the version that added it, so a tool can check a name exists instead of guessing. The names are also a typed union (`SketchIconName`) for TypeScript.
@@ -189,6 +189,27 @@ npm test
 ```
 
 The matita.dev website is built from the published package and lives in its own repository, not here.
+
+## Versioning
+
+Matita follows [semver](https://semver.org). From 1.0.0 the public API listed in [docs/api.md](https://github.com/matita-dev/icons/blob/main/docs/api.md) does not change in breaking ways inside 1.x. Before 1.0 a minor version may still change things, and says so in the changelog.
+
+**Breaking (a new major version):**
+
+- removing or renaming a public name: a glyph, an export, a prop, an entry point
+- changing the meaning or the default of a prop or option
+- dropping a supported Node or React version
+- moving a file path, or changing or removing a field of `icons.json` or `keywords.json`
+
+**Not breaking (a minor or patch version):**
+
+- redrawing a glyph, so its path data and exact pixels change, and changing the pencil grain
+- adding glyphs, alternate names, props, options, entry points or JSON fields
+- changing search keywords, the `llms` files and anything marked experimental in the API document
+
+**Deprecation.** A renamed or retired glyph name keeps working as an alternate name for at least the whole 1.x line. A name that is deprecated is listed in the changelog and `ALIASES` first; it is removed only in a major version.
+
+**Supported versions.** Node 18 and newer, as in `engines` (the package is ESM only), React 17 and newer as an optional peer (CI runs 18 and 19). Dropping a supported version is a major change.
 
 ## Open source promise
 

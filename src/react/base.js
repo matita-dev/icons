@@ -1,12 +1,24 @@
 import { createElement as h, createContext, forwardRef, useContext } from 'react';
+import { resolveConfig } from '../esm/config.js';
 import { a11yAttrs, iconPaths, pascal, roughLevel } from '../esm/render.js';
 
 /** Defaults for every sketch icon below it: size, color, strokeWidth, pencil, rough. */
 export const SketchIconContext = /*#__PURE__*/createContext({});
 
-export function SketchIconProvider({ children, ...value }) {
+/* The icon defaults a config sets: only the fields the config itself names, so a nested provider keeps what the one above it set.
+   pencil 'auto' means "follow the mode", which icons alone do not know, so it sets nothing. */
+function fromConfig(config) {
+  const given = config && typeof config === 'object' && config.icons && typeof config.icons === 'object' ? config.icons : {};
+  const icons = resolveConfig(config).icons, out = {};
+  for (const k of Object.keys(given)) if (k in icons && given[k] !== undefined && !(k === 'pencil' && icons.pencil === 'auto') && !(k === 'mirror' && icons.mirror === 'auto')) out[k] = icons[k];
+  return out;
+}
+
+/** Defaults for the icons below it. Order of precedence, lowest first: the provider above, `config` (a Matita config, see
+    `@matita/icons/config`; only its `icons` part is read), then the props on this provider. Props on an icon win over all of them. */
+export function SketchIconProvider({ children, config, ...value }) {
   const parent = useContext(SketchIconContext);
-  return h(SketchIconContext.Provider, { value: { ...parent, ...value } }, children);
+  return h(SketchIconContext.Provider, { value: { ...parent, ...(config ? fromConfig(config) : null), ...value } }, children);
 }
 
 export function renderSketchIcon(icon, props, ref, ctx = {}) {
