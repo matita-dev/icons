@@ -1,10 +1,9 @@
 # Releasing
 
-How a version of `@matita/icons` goes out. A release is three small PRs and one tag, in this order:
+How a version of `@matita/icons` goes out. A release is two small PRs and one tag, in this order:
 
 1. `release-x.y.z`: the version bump and CHANGELOG date (the package).
 2. `site-x.y.z`: pin the site to the published package. This PR is in the separate private `site` repository.
-3. `readme-set-image`: bump the README image URL (only after the site is deployed).
 
 Only maintainers with write access do the steps marked **manual**. `main` requires a PR and the `test` check.
 On Windows PowerShell 5.1 run one command per line (no `&&`).
@@ -24,8 +23,7 @@ Run in `icons/` on a branch from an up-to-date `main`:
       `node seo-check.mjs` reports 0 failures.
 - [ ] `npm run release-check` (`scripts/release-check.mjs`): package version, both lockfile versions, the top
       CHANGELOG heading (dated) and the README `set.png?v=` all agree. Run it before tagging (step 7) and again after
-      the README image PR (step 13); it exits non-zero with one line per failed check. Before step 13 the README
-      line is expected to fail on a release that is not yet on the site.
+      the release PR is merged; it exits non-zero with one line per failed check.
 - [ ] No other icon set or library is named anywhere (code, docs, comments, package.json, commit messages).
 
 ## Steps
@@ -44,15 +42,14 @@ Run in `icons/` on a branch from an up-to-date `main`:
 | 10 | Site PR `site-x.y.z` in the `site` repository: pin the exact version | manual | `npm install --save-exact @matita/icons@x.y.z`; commit `package.json` and `package-lock.json` (patch releases too: the footer shows the version) |
 | 11 | In the same PR: raise the "NNN+" count literals (`build.mjs`, `layout.mjs`, `share.mjs`), re-measure the bundle sizes in `how.mjs`, update `roadmap.mjs` targets | manual | then `npm run build` and `node seo-check.mjs` |
 | 12 | Merge the site PR; Cloudflare builds and deploys `matita.dev` | manual, then automated | check `https://matita.dev/` shows the new version and count |
-| 13 | **README image PR** `readme-set-image`: change `set.png?v=<old>` to `?v=x.y.z` in `README.md` | manual | one line; merge it |
+| 13 | ~~README image PR~~ **obsolete since 0.7.0**: the README no longer shows `set.png`, so there is nothing to bump | none | skip; the number stays so the other steps keep theirs |
 | 14 | Outside the repo: launch assets, Figma file, Iconify, announcement posts | manual | `node launch/icons/assets.mjs` (maintainers' working folder) |
 
 ## Commonly missed
 
-- **README set image version (step 13).** `README.md` shows `https://matita.dev/set.png?v=<version>`. GitHub's image
-  proxy caches the image for up to a day, so without the new `?v=` the repo page keeps showing the old set. It can
-  only be done after the site deploy (step 12): if the README changes first, the proxy caches the old picture under
-  the new URL. This is why 0.4.0 needed a third PR (#18 site, then `readme-set-image`) after the release.
+- **README set image (step 13) is obsolete.** The README stopped showing `https://matita.dev/set.png` in 0.7.0, so no
+  `readme-set-image` PR is needed. If the image is ever put back, bump its `?v=` only after the site deploy (step 12):
+  GitHub's image proxy caches for up to a day, and a README that changes first caches the old picture under the new URL.
 - **Tagging before the merge (step 6 to 7).** The tag then points at the old `main`; the workflow's version guard
   stops it and nothing is published. Fix: `git push origin :refs/tags/vx.y.z`, `git tag -d vx.y.z`, `git pull`,
   tag again, push.
