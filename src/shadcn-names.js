@@ -25,7 +25,7 @@ export const SHADCN_ICONS = {
   BookOpenIcon: 'book-open',
   BotIcon: 'bot',
   BrainIcon: 'brain',
-  Building2Icon: 'building-complex',
+  Building2Icon: 'building-2',
   CalculatorIcon: 'calculator',
   CalendarIcon: 'calendar',
   CameraIcon: 'camera',

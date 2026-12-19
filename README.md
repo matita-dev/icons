@@ -13,7 +13,7 @@ Pencil-style icons for the web, drawn by code. Lines overshoot their ends like r
 
 Browse, search and copy them at [matita.dev](https://matita.dev).
 
-- 440 glyphs · 24 grid · 1.6 stroke · `currentColor`
+- 850 glyphs · 24 grid · 1.6 stroke · `currentColor`
 - Plain, descriptive kebab-case names (`arrow-right`, `trash-2`, `circle-check`)
 - Stroke-based, so color and stroke width stay yours to change
 - Pencil variant: every stroke drawn as two or three loose pencil lines, with paper grain
@@ -113,7 +113,7 @@ import { House } from '@matita/icons/react';   // the same drawing as Home
 
 The full list is `ALIASES` (alternate name to glyph), also the `aliases` field of `icons.json` and `keywords.json`, and the `SketchIconName` type accepts both kinds of name. `APPROXIMATE_ALIASES` (`approximateAliases` in the JSON) lists the ones where the glyph is the closest match rather than the same drawing, for example `CheckCircle`, `BarChart` and `Settings2`. `names` and `icons` still hold the glyphs only. For the plain script tag, pass the list along: `SketchIcons.replaceIcons({ icons: SketchIcons.icons, aliases: SketchIcons.ALIASES })`.
 
-Two glyphs are drawn differently from what the same name suggests elsewhere, so check them before relying on a name: `chart-bar` is vertical bars on an axis (there is no alias for horizontal bars), and `loader` is a single open arc, which is what `loader-circle` and `loader-2` show too.
+Two glyphs are drawn differently from what the same name suggests elsewhere, so check them before relying on a name: `chart-bar` is vertical bars on an axis (for horizontal bars use `chart-bar-horizontal`), and `loader` is a single open arc, which is what `loader-circle` and `loader-2` show too.
 
 ## Right-to-left layouts
 

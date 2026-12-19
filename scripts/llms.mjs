@@ -10,12 +10,12 @@ const pascal = n => n.replace(/(^|-)([a-z0-9])/g, (_, __, c) => c.toUpperCase())
 
 /* Names that exist in other icon sets with a different drawing. Matita keeps its drawing; this is the warning. */
 export const HAZARDS = [
-  '`chart-bar` draws vertical bars (columns). Names such as `chart-column` and `bar-chart` point at it. There is no horizontal-bar glyph yet, so do not expect one.',
+  '`chart-bar` draws vertical bars (columns). Names such as `chart-column` and `bar-chart` point at it. For horizontal bars use `chart-bar-horizontal`.',
   '`loader` draws an arc, not a ring of spokes. `loader-circle` and `loader-2` are the same arc. Spin it with CSS (`animate-spin`) if it should turn.'
 ];
 
 /* Sizes the files promise, checked by the build and the tests so a long list cannot slip in unnoticed. */
-export const LIMITS = { short: 12 * 1024, full: 36 * 1024 };
+export const LIMITS = { short: 16 * 1024, full: 60 * 1024 };
 
 export function buildLlms({ version, names, keywords, aliases, approximate, shadcnCount }) {
   const n = names.length, a = Object.keys(aliases).length, approx = new Set(approximate);
