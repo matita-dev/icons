@@ -2,7 +2,7 @@
 
 Changes to `@matita/icons`. While the package is on 0.x, a minor version adds glyphs and a patch fixes things.
 
-## Unreleased
+## 0.8.0 — 2026-12-19
 
 - **New glyphs:** 407 new glyphs (443 → 850), in these groups:
   - **Charts:** chart-area, chart-bar-decreasing, chart-bar-increasing, chart-candlestick, chart-gantt, chart-network, chart-no-axes-combined, chart-no-axes-gantt, chart-scatter, chart-spline, trending-up-down
