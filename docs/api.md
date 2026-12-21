@@ -28,7 +28,7 @@ Draft for approval: the status marks are a proposal until the owner signs off.
 | Specifier | File | What it is | Status |
 |---|---|---|---|
 | `@matita/icons` | `dist/esm/index.js` | glyph data (`XIcon` / `X`), `toSvg` and the other renderer functions, `icons`, `names`, `KEYWORDS`, `ALIASES`, `APPROXIMATE_ALIASES`, `MIRROR`, `DEFAULTS` | Freeze |
-| `@matita/icons/react` | `dist/react/index.js` | React components, `SketchIcon`, `SketchIconProvider`, `SketchIconContext`, `createSketchIcon` | Freeze |
+| `@matita/icons/react` | `dist/react/index.js` | React components, `MatitaIcon`, `MatitaIconProvider`, `MatitaIconContext`, `createMatitaIcon` | Freeze |
 | `@matita/icons/shadcn` | `dist/react/shadcn.js` | 337 components named like the icons a component kit's CLI writes (list in `src/shadcn-names.js`) | Freeze the entry and existing names; names may be added |
 | `@matita/icons/engine` | `dist/esm/engine.js` | `DEFS`, `names`, `drawIcon`, `drawSource`, `sketchify`, `exact`, `hash`, `prng` | `drawIcon`, `DEFS`, `names`: Freeze. `drawSource`, `sketchify`, `exact`, `hash`, `prng`: Experimental |
 | `@matita/icons/config` | `dist/esm/config.js` | `defineMatita`, `resolveConfig`, `validateConfig`, `resolveMode`, `CONFIG_DEFAULTS`, key lists (`MODES`, `GRIDS`, `LABEL_KEYS`, ...); no imports, no React; types in `config.d.ts` (needs TypeScript 5.0+) | Experimental until 0.9.0. Open before the freeze: `components` as an open map; icon stroke = `icons.strokeWidth` x `look.lineWeight` in ui `Icon` is awaiting owner confirmation |
@@ -52,7 +52,7 @@ Anything not in `exports` (for example `@matita/icons/dist/...`, `src/...`) is p
 |---|---|
 | A glyph name is lowercase kebab-case, ASCII letters, digits and `-`; it is the key in `icons`, `names`, `icons.json`, `keywords.json`, the file name in the SVG folders and the sprite symbol id | Freeze |
 | Each glyph is exported as `PascalCase` and `PascalCaseIcon` from the main, React and (where listed) components entries (`arrow-right` is `ArrowRight` and `ArrowRightIcon`; digits stay, so `trash-2` is `Trash2`) | Freeze |
-| An alternate name (`ALIASES`, 127 today) is exported as `X` and `XIcon`, accepted by `<SketchIcon name>`, `replaceIcons({ aliases })` and the `SketchIconName` type; it has no `icons[...]` entry, no SVG file and no sprite id | Open: see open question 2 |
+| An alternate name (`ALIASES`, 127 today) is exported as `X` and `XIcon`, accepted by `<MatitaIcon name>`, `replaceIcons({ aliases })` and the `MatitaIconName` type; it has no `icons[...]` entry, no SVG file and no sprite id | Open: see open question 2 |
 | `APPROXIMATE_ALIASES` marks aliases whose glyph is the closest match, not the same drawing | Freeze the export; membership may change |
 | A glyph name may not equal an alternate name (lint fails the build); `aliases`, `approximateAliases` and `mirror` are reserved and can never be glyph names | Freeze |
 | Existing glyph names stay valid forever (a rename keeps the old name as an alias) | Freeze |
@@ -64,7 +64,7 @@ audit (Spunto T316) and may be renamed before 1.0.
 
 ## 4. React props
 
-Same props on every glyph component, on the components-entry components and on `<SketchIcon name>`. Everything not listed is
+Same props on every glyph component, on the components-entry components and on `<MatitaIcon name>`. Everything not listed is
 passed to the `<svg>` element (`aria-*`, `data-*`, `role`, `onClick`, `ref`, `id`, and so on).
 
 | Prop | Type | Default | Notes | Status |
@@ -81,9 +81,9 @@ passed to the `<svg>` element (`aria-*`, `data-*`, `role`, `onClick`, `ref`, `id
 | `className`, `style` | as React | none | `className` is appended to `sketch-icon sketch-icon-<name>`; a `style` you pass wins over `overflow:visible`; no inline `display` or `flex` | Freeze |
 | `children` | node | none | rendered after the paths | Freeze |
 | `ref` | ref to `SVGSVGElement` | none | components use `forwardRef` | Freeze |
-| `name` (`SketchIcon` only) | glyph or alternate name | required | unknown name logs a warning and renders nothing | Freeze |
-| `seed` (`SketchIcon` only) | number | `0` | a different hand; `0` is the shipped drawing | Freeze the prop; the drawing for a given seed may change between releases |
-| `wobble` (`SketchIcon` only) | number 0..1 | `1` | `0` = exact shapes, clamped | Freeze the prop |
+| `name` (`MatitaIcon` only) | glyph or alternate name | required | unknown name logs a warning and renders nothing | Freeze |
+| `seed` (`MatitaIcon` only) | number | `0` | a different hand; `0` is the shipped drawing | Freeze the prop; the drawing for a given seed may change between releases |
+| `wobble` (`MatitaIcon` only) | number 0..1 | `1` | `0` = exact shapes, clamped | Freeze the prop |
 
 Accessibility default: with no `title` and no `aria-*`/`role` prop the svg is `aria-hidden="true"`; any `aria-label` or
 `aria-labelledby` makes it `role="img"`. Freeze.
@@ -92,10 +92,11 @@ Other React exports:
 
 | Export | Status |
 |---|---|
-| `SketchIconProvider` (props `size`, `color`, `strokeWidth`, `pencil`, `rough`, `children`; nested providers merge) and `SketchIconContext` | Freeze the provider and its five keys; `SketchIconContext` shape Open |
-| `createSketchIcon(iconData)` | Freeze |
-| `SketchIcon.names`, `SketchIcon.has(name)` | Freeze |
-| Types `SketchIconProps`, `SketchIconComponent`, `SketchIconData`, `SketchIconName`, `SketchGlyphName`, `SketchAliasName` | Freeze (the name unions grow, never shrink) |
+| `MatitaIconProvider` (props `size`, `color`, `strokeWidth`, `pencil`, `rough`, `children`; nested providers merge) and `MatitaIconContext` | Freeze the provider and its five keys; `MatitaIconContext` shape Open |
+| `createMatitaIcon(iconData)` | Freeze |
+| `SketchIcon`, `SketchIconProvider`, `SketchIconContext`, `createSketchIcon` and the `Sketch*` types: the names from before 1.0, the same objects as the `Matita*` ones (`SketchIcon` is `MatitaIcon`) | Deprecated; kept for the whole 1.x line |
+| `MatitaIcon.names`, `MatitaIcon.has(name)` | Freeze |
+| Types `MatitaIconProps`, `MatitaIconComponent`, `MatitaIconData`, `MatitaIconName`, `MatitaGlyphName`, `MatitaAliasName` | Freeze (the name unions grow, never shrink) |
 
 Precedence for size, color, strokeWidth, pencil, rough: prop, then provider, then default. Freeze.
 
@@ -111,16 +112,16 @@ Precedence for size, color, strokeWidth, pencil, rough: prop, then provider, the
 | `replaceIcons({ icons, aliases?, attr?, root?, ...opts })` | swaps `[data-sketch-icon]` elements for svgs | Freeze |
 | `DEFAULTS` | `{ size: 16, color: 'currentColor', strokeWidth: 1.6, pencil: false }` | Freeze |
 | `icons`, `names`, `KEYWORDS`, `ALIASES`, `APPROXIMATE_ALIASES`, `MIRROR` | data maps and lists (glyphs only in `icons` and `names`) | Freeze |
-| Options object (`SketchIconOptions`): `size`, `color`, `strokeWidth`, `pencil`, `rough`, `draw`, `title`, `class`, `attrs` | | Freeze (`rough`: Experimental) |
+| Options object (`MatitaIconOptions`): `size`, `color`, `strokeWidth`, `pencil`, `rough`, `draw`, `title`, `class`, `attrs` | | Freeze (`rough`: Experimental) |
 
-`SketchIconData` is `{ name, ink: [pathD, widthMultiplier][], dot }`. The shape is Freeze; the numbers inside are not
+`MatitaIconData` is `{ name, ink: [pathD, widthMultiplier][], dot }`. The shape is Freeze; the numbers inside are not
 (a redraw changes them).
 
 ## 6. JSON files
 
 | File | Fields | Status |
 |---|---|---|
-| `icons.json` | one entry per glyph name (`SketchIconData`), plus reserved `aliases` (map alternate name to glyph), `approximateAliases` (array), `mirror` (array) | Freeze the reserved names and types |
+| `icons.json` | one entry per glyph name (`MatitaIconData`), plus reserved `aliases` (map alternate name to glyph), `approximateAliases` (array), `mirror` (array) | Freeze the reserved names and types |
 | `keywords.json` | one array of search words per glyph name, plus the same three reserved fields | Freeze |
 
 A glyph can never be called `aliases`, `approximateAliases` or `mirror`.
@@ -148,7 +149,7 @@ React). The 24 grid, round caps and joins, `fill: none` and `currentColor` defau
 
 | Export | Status |
 |---|---|
-| `drawIcon(name, { seed?, wobble?, defs? })` returns `SketchIconData`; custom `defs` draw your own icons in the same hand | Freeze the signature. Determinism: the same name, seed and wobble draw the same within one package version; across versions the drawing is not promised |
+| `drawIcon(name, { seed?, wobble?, defs? })` returns `MatitaIconData`; custom `defs` draw your own icons in the same hand | Freeze the signature. Determinism: the same name, seed and wobble draw the same within one package version; across versions the drawing is not promised |
 | `DEFS` (glyph name to source string) and `names` | Freeze the shape; sources change when a glyph is redrawn |
 | Source primitives `L P Z R C E A Q S B O` (grammar in CONTRIBUTING) | Freeze the letters and argument orders; new letters may be added |
 | `drawSource`, `sketchify`, `exact`, `hash`, `prng` | Experimental |
