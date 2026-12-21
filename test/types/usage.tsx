@@ -6,6 +6,9 @@ import { SketchIcon, SketchIconProvider, createSketchIcon, ArrowRight, ArrowRigh
 import type { SketchIconProps, SketchIconComponent } from '@matita/icons/react';
 import { ArrowRight as ShadcnArrowRight, CheckIcon } from '@matita/icons/shadcn';
 import { drawIcon, drawSource, exact, hash, prng, DEFS } from '@matita/icons/engine';
+import { defineMatita, resolveConfig, validateConfig, resolveMode, CONFIG_DEFAULTS } from '@matita/icons/config';
+import type { MatitaConfig, ResolvedMatitaConfig, MatitaMode } from '@matita/icons/config';
+import { configToCss, rootAttrs, modeScript } from '@matita/icons/config-css';
 
 const glyph: SketchGlyphName = 'arrow-right';
 const alias: SketchIconName = 'house';
@@ -16,6 +19,12 @@ export const element = (): SVGSVGElement => createElement(SearchIcon);
 export const swap = () => replaceIcons({ icons, aliases: ALIASES });
 export const lists = [names, MIRROR, APPROXIMATE_ALIASES, KEYWORDS.search, DEFAULTS.size, icons[glyph], ALIASES['house']];
 export const engine = [exact(DEFS.search), drawSource(DEFS.search, 'search'), prng(hash('a'))()];
+
+const config: MatitaConfig = defineMatita({ look: { mode: 'system' }, icons: { size: 20, mirror: 'auto' } });
+const resolved: ResolvedMatitaConfig = resolveConfig([config, null], { warn: () => {} });
+const mode: MatitaMode = resolveMode(resolved, true);
+export const configured = [mode, validateConfig(config), CONFIG_DEFAULTS.icons.size, configToCss(config), rootAttrs(config)['data-mode'], modeScript(config)];
+export const provided = <SketchIconProvider config={config}><ArrowRight /></SketchIconProvider>;
 
 const Custom: SketchIconComponent = createSketchIcon(data);
 const props: SketchIconProps = { size: 20, color: 'red', strokeWidth: 2, weight: 2, pencil: true, rough: 1, title: 'Go', mirror: true, className: 'x', onClick: () => {} };
@@ -32,6 +41,8 @@ export const ui = (ref: React.RefObject<SVGSVGElement>) => (
 );
 export const found: boolean = SketchIcon.has('search') && svg.length > paths.length;
 
+// @ts-expect-error not a mode
+export const badMode: MatitaConfig = { look: { mode: 'sepia' } };
 // @ts-expect-error not an icon name
 export const badName: SketchIconName = 'no-such-icon';
 // @ts-expect-error not an icon name
