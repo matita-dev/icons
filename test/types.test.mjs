@@ -37,7 +37,9 @@ async function compile(dir, moduleResolution, module) {
 
 test('types resolve and check under every module resolution mode', async t => {
   const dir = await app(t);
-  await Promise.all(MODES.map(([r, m]) => compile(dir, r, m)));
+  // wait for every compiler before failing: Windows cannot delete the folder while one still runs in it
+  const failed = (await Promise.allSettled(MODES.map(([r, m]) => compile(dir, r, m)))).find(x => x.status === 'rejected');
+  if (failed) throw failed.reason;
 });
 
 test('every typed entry in package.json is imported by the types test', async () => {
