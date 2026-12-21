@@ -24,7 +24,7 @@ export function SketchIconProvider({ children, config, ...value }) {
 export function renderSketchIcon(icon, props, ref, ctx = {}) {
   const {
     size = ctx.size ?? 16, color = ctx.color ?? 'currentColor', strokeWidth, weight,
-    pencil = ctx.pencil ?? false, rough = ctx.rough ?? 0, title, mirror, className, style, children, ...rest
+    pencil = ctx.pencil ?? false, rough = ctx.rough ?? 0, title, mirror, draw = false, className, style, children, ...rest
   } = props;
   const sw = strokeWidth ?? weight ?? ctx.strokeWidth ?? 1.6;
   const own = a11yAttrs(rest);
@@ -33,6 +33,7 @@ export function renderSketchIcon(icon, props, ref, ctx = {}) {
     fill: 'none', stroke: color, strokeWidth: sw, strokeLinecap: 'round', strokeLinejoin: 'round',
     'data-sketch': '', 'data-sketch-pencil': pencil ? '' : undefined,
     'data-sketch-rough': pencil && roughLevel(rough) ? roughLevel(rough) : undefined,
+    'data-sketch-draw': draw ? '' : undefined,
     className: ['sketch-icon', 'sketch-icon-' + icon.name, className].filter(Boolean).join(' '),
     role: title || own.labelled ? 'img' : undefined, 'aria-label': title,
     'aria-hidden': title || own.any ? undefined : 'true',
@@ -43,8 +44,11 @@ export function renderSketchIcon(icon, props, ref, ctx = {}) {
   title ? h('title', null, title) : null,
   /* mirror: the same paths in a group flipped across the middle of the 24 grid; without it the output is unchanged */
   (paths => mirror ? h('g', { transform: 'translate(24 0) scale(-1 1)' }, paths) : paths)(
-    iconPaths(icon, { strokeWidth: sw, pencil, rough }).map((p, i) =>
-      h('path', { key: i, d: p.d, strokeWidth: p['stroke-width'], strokeOpacity: p['stroke-opacity'] }))),
+    iconPaths(icon, { strokeWidth: sw, pencil, rough, draw }).map((p, i) =>
+      h('path', {
+        key: i, d: p.d, strokeWidth: p['stroke-width'], strokeOpacity: p['stroke-opacity'],
+        pathLength: p.pathLength, style: draw ? Object.fromEntries(p.style.split(';').map(v => v.split(':'))) : undefined
+      }))),
   children);
 }
 
