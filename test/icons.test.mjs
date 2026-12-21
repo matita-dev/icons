@@ -359,3 +359,11 @@ test('draw: one numbered path per line, and nothing changes without it', () => {
   assert.match(react, /pathLength="1" style="--matita-at:0;--matita-of:\d+"/);
   assert.doesNotMatch(renderToStaticMarkup(h(R.Search)), /draw|pathLength|matita/);
 });
+
+test('the Sketch names from before 1.0 are the same objects as the Matita names', () => {
+  assert.equal(R.SketchIconProvider, R.MatitaIconProvider);
+  assert.equal(R.SketchIconContext, R.MatitaIconContext);
+  assert.equal(R.createSketchIcon, R.createMatitaIcon);
+  assert.equal(R.SketchIcon, R.MatitaIcon);
+  assert.equal(R.Matita, undefined, 'the matita glyph is gone, so the name is free');
+});

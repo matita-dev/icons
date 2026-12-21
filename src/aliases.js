@@ -1,7 +1,7 @@
 /* Alternate names: extra spellings that resolve to a glyph that already exists, so code can import `House` as well as
    `Home`. Each key is a plain kebab-case icon name and each value is the glyph it points at (a key in defs.js). The build
    turns every entry into `X` and `XIcon` exports that re-export the glyph's data, adds an `aliases` field to
-   icons.json and keywords.json, and widens the `SketchIconName` type. `scripts/lint.mjs` checks that the target exists
+   icons.json and keywords.json, and widens the `MatitaIconName` type. `scripts/lint.mjs` checks that the target exists
    and that no alias is also a glyph name. When a glyph with an alias's name is drawn later, delete the alias. */
 export const ALIASES = {
   /* spellings new code is likely to import */

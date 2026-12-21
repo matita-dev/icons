@@ -3,7 +3,7 @@ import { resolveConfig } from '../esm/config.js';
 import { a11yAttrs, iconPaths, pascal, roughLevel } from '../esm/render.js';
 
 /** Defaults for every sketch icon below it: size, color, strokeWidth, pencil, rough. */
-export const SketchIconContext = /*#__PURE__*/createContext({});
+export const MatitaIconContext = /*#__PURE__*/createContext({});
 
 /* The icon defaults a config sets: only the fields the config itself names, so a nested provider keeps what the one above it set.
    pencil 'auto' means "follow the mode", which icons alone do not know, so it sets nothing. */
@@ -16,12 +16,12 @@ function fromConfig(config) {
 
 /** Defaults for the icons below it. Order of precedence, lowest first: the provider above, `config` (a Matita config, see
     `@matita/icons/config`; only its `icons` part is read), then the props on this provider. Props on an icon win over all of them. */
-export function SketchIconProvider({ children, config, ...value }) {
-  const parent = useContext(SketchIconContext);
-  return h(SketchIconContext.Provider, { value: { ...parent, ...(config ? fromConfig(config) : null), ...value } }, children);
+export function MatitaIconProvider({ children, config, ...value }) {
+  const parent = useContext(MatitaIconContext);
+  return h(MatitaIconContext.Provider, { value: { ...parent, ...(config ? fromConfig(config) : null), ...value } }, children);
 }
 
-export function renderSketchIcon(icon, props, ref, ctx = {}) {
+export function renderMatitaIcon(icon, props, ref, ctx = {}) {
   const {
     size = ctx.size ?? 16, color = ctx.color ?? 'currentColor', strokeWidth, weight,
     pencil = ctx.pencil ?? false, rough = ctx.rough ?? 0, title, mirror, draw = false, className, style, children, ...rest
@@ -53,8 +53,16 @@ export function renderSketchIcon(icon, props, ref, ctx = {}) {
 }
 
 /** Wrap icon data (built-in, or your own from drawIcon) as a component. */
-export function createSketchIcon(icon) {
-  const C = forwardRef((props, ref) => renderSketchIcon(icon, props, ref, useContext(SketchIconContext)));
+export function createMatitaIcon(icon) {
+  const C = forwardRef((props, ref) => renderMatitaIcon(icon, props, ref, useContext(MatitaIconContext)));
   C.displayName = pascal(icon.name);
   return C;
 }
+
+/* The names from before 1.0, kept for the whole 1.x line. */
+/** @deprecated use MatitaIconContext */
+export const SketchIconContext = MatitaIconContext;
+/** @deprecated use MatitaIconProvider */
+export const SketchIconProvider = MatitaIconProvider;
+/** @deprecated use createMatitaIcon */
+export const createSketchIcon = createMatitaIcon;

@@ -30,8 +30,8 @@ const js = v => JSON.stringify(v);
 const aliasNames = Object.keys(ALIASES);
 /* alias exports are plain re-exports of the target's module, so a bundler only keeps what is imported */
 const aliasExports = dir => aliasNames.map(a => `export { default as ${pascal(a)}, default as ${pascal(a)}Icon } from '${dir}/${ALIASES[a]}.js';`).join('\n');
-const aliasDecls = aliasNames.map(a => `export declare const ${pascal(a)}: SketchIconData;\nexport declare const ${pascal(a)}Icon: SketchIconData;`).join('\n');
-const aliasDeclsReact = aliasNames.map(a => `export declare const ${pascal(a)}: SketchIconComponent;\nexport declare const ${pascal(a)}Icon: SketchIconComponent;`).join('\n');
+const aliasDecls = aliasNames.map(a => `export declare const ${pascal(a)}: MatitaIconData;\nexport declare const ${pascal(a)}Icon: MatitaIconData;`).join('\n');
+const aliasDeclsReact = aliasNames.map(a => `export declare const ${pascal(a)}: MatitaIconComponent;\nexport declare const ${pascal(a)}Icon: MatitaIconComponent;`).join('\n');
 
 await rm(join(root, 'dist'), { recursive: true, force: true });
 
@@ -81,10 +81,10 @@ await write(dist('esm/index.js'), banner +
 await write(dist('react/base.js'), client + await readFile(src('react/base.js'), 'utf8'));
 await write(dist('react/sketch-icon.js'), client + await readFile(src('react/sketch-icon.js'), 'utf8'));
 for (const n of names) await write(dist(`react/icons/${n}.js`),
-  client + `import { createSketchIcon } from '../base.js';\nimport icon from '../../esm/icons/${n}.js';\nexport default /*#__PURE__*/createSketchIcon(icon);\n`);
+  client + `import { createMatitaIcon } from '../base.js';\nimport icon from '../../esm/icons/${n}.js';\nexport default /*#__PURE__*/createMatitaIcon(icon);\n`);
 await write(dist('react/index.js'), client +
   names.map(n => `export { default as ${pascal(n)}, default as ${pascal(n)}Icon } from './icons/${n}.js';`).join('\n') +
-  `\n${aliasExports('./icons')}\nexport { SketchIconContext, SketchIconProvider, createSketchIcon } from './base.js';\nexport { SketchIcon } from './sketch-icon.js';\n`);
+  `\n${aliasExports('./icons')}\nexport { MatitaIconContext, MatitaIconProvider, createMatitaIcon, SketchIconContext, SketchIconProvider, createSketchIcon } from './base.js';\nexport { MatitaIcon, SketchIcon } from './sketch-icon.js';\n`);
 
 /* shadcn entry: one component per name in src/shadcn-names.js, each drawing a glyph (or an alternate name's glyph) */
 const shadcnRows = Object.entries(SHADCN_ICONS).map(([e, t]) => [e, ALIASES[t] ?? t]);
@@ -96,21 +96,22 @@ await write(dist('react/shadcn.js'), client + [
 ].join('\n') + '\n');
 
 /* types */
+const oldTypes = list => list.map(t => `/** @deprecated use Matita${t} */\nexport type Sketch${t} = Matita${t};`).join('\n');
 const nameUnion = names.map(js).join(' | '), aliasUnion = aliasNames.map(js).join(' | ');
 await write(dist('esm/index.d.ts'), `/** The glyphs themselves, one per drawing */
-export type SketchGlyphName = ${nameUnion};
+export type MatitaGlyphName = ${nameUnion};
 /** Alternate names that resolve to a glyph (see ALIASES) */
-export type SketchAliasName = ${aliasUnion};
-/** Any name a component, \`SketchIcon\` or a lookup accepts: a glyph or an alternate name */
-export type SketchIconName = SketchGlyphName | SketchAliasName;
-export interface SketchIconData {
+export type MatitaAliasName = ${aliasUnion};
+/** Any name a component, \`MatitaIcon\` or a lookup accepts: a glyph or an alternate name */
+export type MatitaIconName = MatitaGlyphName | MatitaAliasName;
+export interface MatitaIconData {
   name: string;
   /** [path d, width multiplier] per stroke */
   ink: [string, number][];
   /** dot marks, drawn at 1.55× stroke */
   dot: string;
 }
-export interface SketchIconOptions {
+export interface MatitaIconOptions {
   /** px, default 16 */ size?: number | string;
   /** CSS colour, default currentColor */ color?: string;
   /** stroke width on the 24 grid, default 1.6 */ strokeWidth?: number;
@@ -121,34 +122,35 @@ export interface SketchIconOptions {
   class?: string;
   attrs?: Record<string, string | number>;
 }
-export declare const DEFAULTS: Required<Pick<SketchIconOptions, 'size' | 'color' | 'strokeWidth' | 'pencil'>>;
-export declare function iconPaths(icon: SketchIconData, opts?: Pick<SketchIconOptions, 'strokeWidth' | 'pencil' | 'rough' | 'draw'>): { d: string; 'stroke-width': number; 'stroke-opacity'?: number; pathLength?: number; style?: string }[];
-export declare function iconAttrs(icon: SketchIconData, opts?: SketchIconOptions): Record<string, string | number>;
-export declare function toSvg(icon: SketchIconData, opts?: SketchIconOptions): string;
-export declare function toSvgInner(icon: SketchIconData, opts?: SketchIconOptions): string;
-export declare function createElement(icon: SketchIconData, opts?: SketchIconOptions, doc?: Document): SVGSVGElement;
-export declare function replaceIcons(opts: SketchIconOptions & { icons: Record<string, SketchIconData>; /** alternate name to glyph name; pass ALIASES to accept alternate names */ aliases?: Record<string, string>; attr?: string; root?: ParentNode }): void;
-export declare const icons: Record<SketchGlyphName, SketchIconData>;
+${oldTypes(['GlyphName', 'AliasName', 'IconName', 'IconData', 'IconOptions'])}
+export declare const DEFAULTS: Required<Pick<MatitaIconOptions, 'size' | 'color' | 'strokeWidth' | 'pencil'>>;
+export declare function iconPaths(icon: MatitaIconData, opts?: Pick<MatitaIconOptions, 'strokeWidth' | 'pencil' | 'rough' | 'draw'>): { d: string; 'stroke-width': number; 'stroke-opacity'?: number; pathLength?: number; style?: string }[];
+export declare function iconAttrs(icon: MatitaIconData, opts?: MatitaIconOptions): Record<string, string | number>;
+export declare function toSvg(icon: MatitaIconData, opts?: MatitaIconOptions): string;
+export declare function toSvgInner(icon: MatitaIconData, opts?: MatitaIconOptions): string;
+export declare function createElement(icon: MatitaIconData, opts?: MatitaIconOptions, doc?: Document): SVGSVGElement;
+export declare function replaceIcons(opts: MatitaIconOptions & { icons: Record<string, MatitaIconData>; /** alternate name to glyph name; pass ALIASES to accept alternate names */ aliases?: Record<string, string>; attr?: string; root?: ParentNode }): void;
+export declare const icons: Record<MatitaGlyphName, MatitaIconData>;
 /** Search words per icon (synonyms like "bin" for trash); the name itself is not repeated */
-export declare const KEYWORDS: Record<SketchGlyphName, string[]>;
+export declare const KEYWORDS: Record<MatitaGlyphName, string[]>;
 /** Alternate name to the glyph it draws (also the \`aliases\` field of icons.json and keywords.json) */
-export declare const ALIASES: Record<SketchAliasName, SketchGlyphName>;
+export declare const ALIASES: Record<MatitaAliasName, MatitaGlyphName>;
 /** Aliases whose glyph is the closest match rather than the same drawing */
-export declare const APPROXIMATE_ALIASES: SketchAliasName[];
+export declare const APPROXIMATE_ALIASES: MatitaAliasName[];
 /** Glyphs whose meaning follows the reading direction; give their React component \`mirror\` in a right-to-left layout (also the \`mirror\` field of icons.json) */
-export declare const MIRROR: SketchGlyphName[];
+export declare const MIRROR: MatitaGlyphName[];
 /** Glyph names only; alternate names are in ALIASES */
-export declare const names: SketchGlyphName[];
-${names.map(n => `export declare const ${pascal(n)}: SketchIconData;\nexport declare const ${pascal(n)}Icon: SketchIconData;`).join('\n')}
+export declare const names: MatitaGlyphName[];
+${names.map(n => `export declare const ${pascal(n)}: MatitaIconData;\nexport declare const ${pascal(n)}Icon: MatitaIconData;`).join('\n')}
 ${aliasDecls}
 `);
-await write(dist('esm/engine.d.ts'), `import type { SketchIconData } from './index.js';
+await write(dist('esm/engine.d.ts'), `import type { MatitaIconData } from './index.js';
 /** Built-in glyph sources: drafting primitives on a 24 grid (L line · P polyline · Z closed · R rect · C circle · E ellipse · A arc · Q curve · S smooth line · B Bezier path · O dot). */
 export declare const DEFS: Record<string, string>;
 export declare const names: string[];
 /** Draw a glyph. Pass your own \`defs\` to draw custom icons in the same hand; \`seed\` gives a different drawing;
     \`wobble\` (0 to 1, default 1) is how much hand there is: 0 is the exact shapes, 1 the full drawing. */
-export declare function drawIcon(name: string, opts?: { seed?: number; wobble?: number; defs?: Record<string, string> }): SketchIconData;
+export declare function drawIcon(name: string, opts?: { seed?: number; wobble?: number; defs?: Record<string, string> }): MatitaIconData;
 export declare function drawSource(src: string, key: string, seed?: number, wobble?: number): { p: { d: string; w: number }[]; o: string };
 export declare function sketchify(src: string, random: () => number, wobble?: number): { p: { d: string; w: number }[]; o: string };
 /** The primitives exactly as written: true lines, circles, arcs and corners. What wobble 0 draws. */
@@ -158,9 +160,10 @@ export declare function prng(seed: number): () => number;
 `);
 await write(dist('esm/defs.d.ts'), `export declare const DEFS: Record<string, string>;\n`);
 await write(dist('react/index.d.ts'), `import * as React from 'react';
-import type { SketchIconData, SketchIconName, SketchGlyphName, SketchAliasName } from '../esm/index.js';
-export type { SketchIconData, SketchIconName, SketchGlyphName, SketchAliasName };
-export interface SketchIconProps extends Omit<React.SVGProps<SVGSVGElement>, 'ref' | 'color' | 'strokeWidth'> {
+import type { MatitaIconData, MatitaIconName, MatitaGlyphName, MatitaAliasName } from '../esm/index.js';
+export type { MatitaIconData, MatitaIconName, MatitaGlyphName, MatitaAliasName };
+export type { SketchIconData, SketchIconName, SketchGlyphName, SketchAliasName } from '../esm/index.js';
+export interface MatitaIconProps extends Omit<React.SVGProps<SVGSVGElement>, 'ref' | 'color' | 'strokeWidth'> {
   /** px, default 16 */ size?: number | string;
   /** CSS colour, default currentColor */ color?: string;
   /** stroke width on the 24 grid, default 1.6 (≈1px at 16px) */ strokeWidth?: number | string;
@@ -171,23 +174,32 @@ export interface SketchIconProps extends Omit<React.SVGProps<SVGSVGElement>, 're
   /** draw the icon flipped horizontally, for right-to-left layouts (MIRROR lists the glyphs that want it) */ mirror?: boolean;
   /** draw-on animation: pencil.css draws the icon as the CSS variable --matita-draw goes from 0 to 1 */ draw?: boolean;
 }
-export type SketchIconComponent = React.ForwardRefExoticComponent<SketchIconProps & React.RefAttributes<SVGSVGElement>>;
-export declare const SketchIconContext: React.Context<Pick<SketchIconProps, 'size' | 'color' | 'strokeWidth' | 'pencil' | 'rough'>>;
+export type MatitaIconComponent = React.ForwardRefExoticComponent<MatitaIconProps & React.RefAttributes<SVGSVGElement>>;
+${oldTypes(['IconProps', 'IconComponent'])}
+export declare const MatitaIconContext: React.Context<Pick<MatitaIconProps, 'size' | 'color' | 'strokeWidth' | 'pencil' | 'rough'>>;
 /** Defaults for the icons below it. Lowest to highest priority: the provider above, \`config\` (only its \`icons\` part is read), these props. Props on an icon win over all. */
-export declare function SketchIconProvider(props: Pick<SketchIconProps, 'size' | 'color' | 'strokeWidth' | 'pencil' | 'rough'> & { config?: import('../esm/config.js').MatitaConfig; children?: React.ReactNode }): React.JSX.Element;
-export declare function createSketchIcon(icon: SketchIconData): SketchIconComponent;
-export declare const SketchIcon: React.ForwardRefExoticComponent<SketchIconProps & { name: SketchIconName; seed?: number; /** 0 = exact shapes, 1 = the full hand (default) */ wobble?: number } & React.RefAttributes<SVGSVGElement>> & {
-  names: SketchGlyphName[];
-  has(name: string): name is SketchIconName;
+export declare function MatitaIconProvider(props: Pick<MatitaIconProps, 'size' | 'color' | 'strokeWidth' | 'pencil' | 'rough'> & { config?: import('../esm/config.js').MatitaConfig; children?: React.ReactNode }): React.JSX.Element;
+export declare function createMatitaIcon(icon: MatitaIconData): MatitaIconComponent;
+/** @deprecated use MatitaIconContext */
+export declare const SketchIconContext: typeof MatitaIconContext;
+/** @deprecated use MatitaIconProvider */
+export declare const SketchIconProvider: typeof MatitaIconProvider;
+/** @deprecated use createMatitaIcon */
+export declare const createSketchIcon: typeof createMatitaIcon;
+export declare const MatitaIcon: React.ForwardRefExoticComponent<MatitaIconProps & { name: MatitaIconName; seed?: number; /** 0 = exact shapes, 1 = the full hand (default) */ wobble?: number } & React.RefAttributes<SVGSVGElement>> & {
+  names: MatitaGlyphName[];
+  has(name: string): name is MatitaIconName;
 };
-${names.map(n => `export declare const ${pascal(n)}: SketchIconComponent;\nexport declare const ${pascal(n)}Icon: SketchIconComponent;`).join('\n')}
+/** @deprecated use MatitaIcon */
+export declare const SketchIcon: typeof MatitaIcon;
+${names.map(n => `export declare const ${pascal(n)}: MatitaIconComponent;\nexport declare const ${pascal(n)}Icon: MatitaIconComponent;`).join('\n')}
 ${aliasDeclsReact}
 `);
 
 await write(dist('react/shadcn.d.ts'), [
-  "import type { SketchIconComponent } from './index.js';",
-  "export type { SketchIconProps, SketchIconComponent } from './index.js';",
-  ...shadcnRows.map(([e]) => `export declare const ${e}: SketchIconComponent;`)
+  "import type { MatitaIconComponent } from './index.js';",
+  "export type { MatitaIconProps, MatitaIconComponent, SketchIconProps, SketchIconComponent } from './index.js';",
+  ...shadcnRows.map(([e]) => `export declare const ${e}: MatitaIconComponent;`)
 ].join('\n') + '\n');
 
 /* AI guide files. Same generator as the tests use (scripts/llms.mjs); sizes are capped so a long list cannot slip in. */

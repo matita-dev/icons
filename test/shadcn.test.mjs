@@ -91,5 +91,5 @@ test('the package exposes ./shadcn and keeps it free of side effects', async () 
   const js = await readFile(new URL('../dist/react/shadcn.js', import.meta.url), 'utf8');
   assert.doesNotMatch(js, /\.css/);
   assert.equal((js.match(/\/\*#__PURE__\*\//g) || []).length, exportsList.length);
-  assert.match(await readFile(new URL('../dist/react/shadcn.d.ts', import.meta.url), 'utf8'), /export declare const AlertTriangleIcon: SketchIconComponent;/);
+  assert.match(await readFile(new URL('../dist/react/shadcn.d.ts', import.meta.url), 'utf8'), /export declare const AlertTriangleIcon: MatitaIconComponent;/);
 });
