@@ -116,12 +116,13 @@ export interface SketchIconOptions {
   /** stroke width on the 24 grid, default 1.6 */ strokeWidth?: number;
   /** pencil variant: every stroke drawn as two or three loose pencil lines (pair with pencil.css for the paper grain) */ pencil?: boolean;
   /** pencil texture, 0 (default) to 1: wider, looser lines and a coarser paper (with pencil.css). Shape is \`wobble\`'s job */ rough?: number;
+  /** render each line with its drawing order, for the draw-on animation (needs pencil.css and --matita-draw) */ draw?: boolean;
   /** accessible label; omit for decorative icons */ title?: string;
   class?: string;
   attrs?: Record<string, string | number>;
 }
 export declare const DEFAULTS: Required<Pick<SketchIconOptions, 'size' | 'color' | 'strokeWidth' | 'pencil'>>;
-export declare function iconPaths(icon: SketchIconData, opts?: Pick<SketchIconOptions, 'strokeWidth' | 'pencil' | 'rough'>): { d: string; 'stroke-width': number; 'stroke-opacity'?: number }[];
+export declare function iconPaths(icon: SketchIconData, opts?: Pick<SketchIconOptions, 'strokeWidth' | 'pencil' | 'rough' | 'draw'>): { d: string; 'stroke-width': number; 'stroke-opacity'?: number; pathLength?: number; style?: string }[];
 export declare function iconAttrs(icon: SketchIconData, opts?: SketchIconOptions): Record<string, string | number>;
 export declare function toSvg(icon: SketchIconData, opts?: SketchIconOptions): string;
 export declare function toSvgInner(icon: SketchIconData, opts?: SketchIconOptions): string;
@@ -168,6 +169,7 @@ export interface SketchIconProps extends Omit<React.SVGProps<SVGSVGElement>, 're
   /** pencil texture, 0 (default) to 1: wider, looser lines and a coarser paper (with pencil.css). Shape is \`wobble\`'s job */ rough?: number;
   /** accessible label; omit for decorative icons */ title?: string;
   /** draw the icon flipped horizontally, for right-to-left layouts (MIRROR lists the glyphs that want it) */ mirror?: boolean;
+  /** draw-on animation: pencil.css draws the icon as the CSS variable --matita-draw goes from 0 to 1 */ draw?: boolean;
 }
 export type SketchIconComponent = React.ForwardRefExoticComponent<SketchIconProps & React.RefAttributes<SVGSVGElement>>;
 export declare const SketchIconContext: React.Context<Pick<SketchIconProps, 'size' | 'color' | 'strokeWidth' | 'pencil' | 'rough'>>;

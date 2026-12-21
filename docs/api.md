@@ -77,6 +77,7 @@ passed to the `<svg>` element (`aria-*`, `data-*`, `role`, `onClick`, `ref`, `id
 | `rough` | number 0..1 | `0` | pencil texture level, only with `pencil` and `pencil.css` | Experimental |
 | `title` | string | none | adds `<title>`, `role="img"`, `aria-label` | Freeze |
 | `mirror` | boolean | `false` | flips horizontally for right-to-left layouts; default output unchanged | Freeze |
+| `draw` | boolean | `false` | draw-on animation: one path per line with its order, driven by the CSS variable `--matita-draw` (0 to 1, default 1) from `pencil.css`; default output unchanged. The prop and the variable name freeze; the pacing and the `--matita-at` / `--matita-of` variables are internal | Experimental (proposed: Freeze for 1.0) |
 | `className`, `style` | as React | none | `className` is appended to `sketch-icon sketch-icon-<name>`; a `style` you pass wins over `overflow:visible`; no inline `display` or `flex` | Freeze |
 | `children` | node | none | rendered after the paths | Freeze |
 | `ref` | ref to `SVGSVGElement` | none | components use `forwardRef` | Freeze |
@@ -110,7 +111,7 @@ Precedence for size, color, strokeWidth, pencil, rough: prop, then provider, the
 | `replaceIcons({ icons, aliases?, attr?, root?, ...opts })` | swaps `[data-sketch-icon]` elements for svgs | Freeze |
 | `DEFAULTS` | `{ size: 16, color: 'currentColor', strokeWidth: 1.6, pencil: false }` | Freeze |
 | `icons`, `names`, `KEYWORDS`, `ALIASES`, `APPROXIMATE_ALIASES`, `MIRROR` | data maps and lists (glyphs only in `icons` and `names`) | Freeze |
-| Options object (`SketchIconOptions`): `size`, `color`, `strokeWidth`, `pencil`, `rough`, `title`, `class`, `attrs` | | Freeze (`rough`: Experimental) |
+| Options object (`SketchIconOptions`): `size`, `color`, `strokeWidth`, `pencil`, `rough`, `draw`, `title`, `class`, `attrs` | | Freeze (`rough`: Experimental) |
 
 `SketchIconData` is `{ name, ink: [pathD, widthMultiplier][], dot }`. The shape is Freeze; the numbers inside are not
 (a redraw changes them).
@@ -133,10 +134,11 @@ Written on every svg by the React components and by `toSvg` / `createElement`:
 | `class="sketch-icon sketch-icon-<name>"` | `<name>` is the glyph name (alternate names resolve to the glyph) | Freeze |
 | `data-sketch` | marks every Matita svg | Freeze |
 | `data-sketch-pencil` | present for the pencil variant | Freeze |
+| `data-sketch-draw` | only with `draw` | Experimental |
 | `data-sketch-rough="1"` or `"2"` | texture level, only when `pencil` and `rough` > 0 | Experimental |
 | `--matita-grain` (CSS custom property, 0 to 1, default 1) | dials the pencil grain; set on the icon or an ancestor | Freeze |
 | `:where(svg.sketch-icon)` rule in `pencil.css`: `display:inline-block; flex:none`, zero specificity | layout defaults, always overridable | Freeze (zero specificity is part of the promise) |
-| `data-sketch-icon="<name>"` on any element | input of `replaceIcons`; per-element `data-size`, `data-stroke-width`, `data-color`, `data-pencil`, `data-rough`, `data-title`, `class` | Freeze (`data-rough`: Experimental) |
+| `data-sketch-icon="<name>"` on any element | input of `replaceIcons`; per-element `data-size`, `data-stroke-width`, `data-color`, `data-draw`, `data-pencil`, `data-rough`, `data-title`, `class` | Freeze (`data-rough`: Experimental) |
 
 Root svg attributes written by the renderer: `xmlns`, `viewBox="0 0 24 24"`, `width`, `height`, `fill="none"`,
 `stroke`, `stroke-width`, `stroke-linecap="round"`, `stroke-linejoin="round"`, `overflow="visible"` (inline style in

@@ -171,6 +171,30 @@ toSvg(Star, { pencil: true, rough: 1 });
 ```
 
 `rough` only applies to pencil icons and works in steps of 0.05. It isn't perfectly smooth: from 0.75 each stroke gets one more pencil line, so the drawing changes a little more at that point. `pencil.css` has two coarser paper textures and picks the nearest one, and `--matita-grain` still dials the grain on top. At 16px the top of the range starts to fill in small closed shapes (the middle of a star, a small loop), so keep `rough` lower there. The `pencil/<name>.svg` files are unchanged.
+
+## Draw-on animation
+
+Give an icon `draw` and load `pencil.css`: it then draws itself, one line after another, as the CSS variable `--matita-draw` goes from 0 to 1. Unset, the variable is 1 and the icon is fully drawn. It works with and without `pencil`.
+
+```jsx
+import '@matita/icons/pencil.css';
+
+<House draw className="appear" />
+<SketchIcon name="star" draw pencil />
+```
+
+```css
+.appear { animation: draw 800ms ease-out both; }
+@keyframes draw { from { --matita-draw: 0 } to { --matita-draw: 1 } }
+
+/* or tie it to the scroll position, where scroll timelines are supported */
+.on-scroll { animation: draw linear both; animation-timeline: view(); animation-range: entry 20% cover 45%; }
+
+/* respect the reader's setting: show the finished icon */
+@media (prefers-reduced-motion: reduce) { .appear, .on-scroll { animation: none; } }
+```
+
+Set the variable on the icon or on any parent; a transition or a script can drive it too. Without React, pass `draw: true` to `toSvg` or `createElement`, or add `data-draw` next to `data-sketch-icon`. `draw` renders each line as its own path, so leave it off where you don't animate.
 
 ## Add an icon
 

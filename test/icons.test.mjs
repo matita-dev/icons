@@ -335,3 +335,27 @@ test('mirror: the prop draws the icon flipped horizontally, and the default outp
   assert.equal(flipped.replace(/<g transform="[^"]*">/, '').replace('</g>', ''), plain, 'same paths, only wrapped');
   assert.match(renderToStaticMarkup(h(R.SketchIcon, { name: 'chevron-right', mirror: true })), /scale\(-1 1\)/);
 });
+
+test('draw: one numbered path per line, and nothing changes without it', () => {
+  for (const pencil of [false, true]) {
+    const icon = lib.icons['more-horizontal'];
+    const lines = lib.iconPaths(icon, { pencil, draw: true });
+    assert.equal(lines.length, 3, 'each dot is its own line');
+    assert.deepEqual(lines.map(p => p.style), [0, 1, 2].map(i => `--matita-at:${i};--matita-of:3`));
+    for (const name of ['search', 'folder']) {
+      const whole = lib.iconPaths(lib.icons[name], { pencil }), split = lib.iconPaths(lib.icons[name], { pencil, draw: true });
+      assert.equal(split.map(p => p.d).join(''), whole.map(p => p.d).join(''), 'same geometry, in the same order');
+      assert.ok(split.every(p => p.pathLength === 1 && p.d.match(/M/g).length === 1));
+    }
+  }
+  const sketched = lib.iconPaths(lib.icons.search, { pencil: true, draw: true });
+  const strokes = lib.iconPaths(lib.icons.search, { draw: true }).length;
+  assert.ok(sketched.length > strokes && sketched.every(p => p.style.endsWith(`--matita-of:${strokes}`)), 'pencil lines of one stroke draw together');
+  const plain = lib.toSvg(lib.Search), drawn = lib.toSvg(lib.Search, { draw: true });
+  assert.doesNotMatch(plain, /draw|pathLength|matita/);
+  assert.match(drawn, /data-sketch-draw=""[^>]*><path [^>]*pathLength="1" style="--matita-at:0;--matita-of:\d+"/);
+  const react = renderToStaticMarkup(h(R.Search, { draw: true }));
+  assert.match(react, /data-sketch-draw=""/);
+  assert.match(react, /pathLength="1" style="--matita-at:0;--matita-of:\d+"/);
+  assert.doesNotMatch(renderToStaticMarkup(h(R.Search)), /draw|pathLength|matita/);
+});
