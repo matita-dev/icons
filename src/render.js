@@ -9,13 +9,20 @@ export const DEFAULTS = { size: 16, color: 'currentColor', strokeWidth: 1.6, pen
 /** pencil.css texture level for a `rough` amount: 0 (today's grain), 1 or 2, whichever is nearest. */
 export const roughLevel = rough => Math.round(Math.min(1, Math.max(0, +rough || 0)) * 2);
 
-/** Path list for one icon: ink strokes (or, for pencil, two or three loose pencil lines per stroke), then dots. */
-export function iconPaths(icon, { strokeWidth = DEFAULTS.strokeWidth, pencil = false, rough = 0 } = {}) {
-  const out = pencil
-    ? pencilLines(icon, rough).map(([d, w, o]) => ({ d, 'stroke-width': r(strokeWidth * w), 'stroke-opacity': o }))
+/** Path list for one icon: ink strokes (or, for pencil, two or three loose pencil lines per stroke), then dots.
+    With `draw`, every subpath is its own path, numbered in drawing order, so pencil.css can draw them one after another;
+    the pencil lines that go over one stroke share its number and are drawn together. */
+export function iconPaths(icon, { strokeWidth = DEFAULTS.strokeWidth, pencil = false, rough = 0, draw = false } = {}) {
+  const sketch = pencil ? pencilLines(icon, rough) : null;
+  const out = sketch
+    ? sketch.map(([d, w, o]) => ({ d, 'stroke-width': r(strokeWidth * w), 'stroke-opacity': o }))
     : icon.ink.map(([d, w]) => ({ d, 'stroke-width': r(strokeWidth * w) }));
   if (icon.dot) out.push({ d: icon.dot, 'stroke-width': r(strokeWidth * (pencil ? 1.35 : 1.55)) });
-  return out;
+  if (!draw) return out;
+  /* a pencil line is one subpath already; ink paths and dots can hold several, each drawn on its own */
+  const lines = out.flatMap((p, i) => p.d.split(/(?=M)/).map((d, k) => ({ ...p, d, stroke: sketch && i < sketch.length ? 'p' + sketch[i][3] : `${i}:${k}` })));
+  const order = [...new Set(lines.map(p => p.stroke))];
+  return lines.map(({ stroke, ...p }) => ({ ...p, pathLength: 1, style: `--matita-at:${order.indexOf(stroke)};--matita-of:${order.length}` }));
 }
 
 /** Accessibility attributes the caller set: an icon with any of these isn't decorative, so it isn't aria-hidden. */
@@ -29,7 +36,7 @@ export const a11yAttrs = (attrs = {}) => {
 
 /** Root <svg> attributes. */
 export function iconAttrs(icon, opts = {}) {
-  const { size = DEFAULTS.size, color = DEFAULTS.color, strokeWidth = DEFAULTS.strokeWidth, pencil = false, rough = 0, title, class: cls } = opts;
+  const { size = DEFAULTS.size, color = DEFAULTS.color, strokeWidth = DEFAULTS.strokeWidth, pencil = false, rough = 0, draw = false, title, class: cls } = opts;
   const own = a11yAttrs(opts.attrs);
   const a = {
     xmlns: 'http://www.w3.org/2000/svg', viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: color,
@@ -38,6 +45,7 @@ export function iconAttrs(icon, opts = {}) {
   };
   if (pencil) a['data-sketch-pencil'] = '';
   if (pencil && roughLevel(rough)) a['data-sketch-rough'] = roughLevel(rough);
+  if (draw) a['data-sketch-draw'] = '';
   if (title) { a.role = 'img'; a['aria-label'] = title; }
   else if (own.labelled) a.role = 'img';
   else if (!own.any) a['aria-hidden'] = 'true';
@@ -52,7 +60,7 @@ export function toSvgInner(icon, opts = {}) {
   return iconPaths(icon, opts).map(p => `<path ${attrString(p)}/>`).join('');
 }
 
-/** Full <svg> string. opts: size, color, strokeWidth, pencil, rough, title, class, attrs */
+/** Full <svg> string. opts: size, color, strokeWidth, pencil, rough, draw, title, class, attrs */
 export function toSvg(icon, opts = {}) {
   const a = { ...iconAttrs(icon, opts), ...(opts.attrs || {}) };
   const t = opts.title ? `<title>${esc(opts.title)}</title>` : '';
@@ -76,7 +84,7 @@ export function createElement(icon, opts = {}, doc = globalThis.document) {
 
 /** Swap every <i data-sketch-icon="name"> (or any element) for its SVG.
     Pass `aliases` (the ALIASES export) to accept alternate names too.
-    Per-element overrides: data-size, data-stroke-width, data-color, data-pencil, data-rough, data-title, class. */
+    Per-element overrides: data-size, data-stroke-width, data-color, data-pencil, data-rough, data-draw, data-title, class. */
 export function replaceIcons({ icons, aliases = {}, attr = 'data-sketch-icon', root = globalThis.document, ...opts } = {}) {
   if (!icons) throw new Error('replaceIcons: pass { icons }');
   const doc = root.ownerDocument || root;
@@ -89,6 +97,7 @@ export function replaceIcons({ icons, aliases = {}, attr = 'data-sketch-icon', r
     if (d.color) o.color = d.color;
     if ('pencil' in d) o.pencil = d.pencil !== 'false';
     if (d.rough) o.rough = +d.rough;
+    if ('draw' in d) o.draw = d.draw !== 'false';
     if (d.title) o.title = d.title;
     if (el.getAttribute('class')) o.class = [opts.class, el.getAttribute('class')].filter(Boolean).join(' ');
     el.replaceWith(createElement(icon, o, doc));
