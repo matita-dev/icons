@@ -2,6 +2,13 @@
 
 Changes to `@matita/icons`. While the package is on 0.x, a minor version adds glyphs and a patch fixes things.
 
+## 0.9.0 — unreleased
+
+- **`@matita/icons/config-css` entry (experimental).** `configToCss`, `rootAttrs` and `modeScript` turn a Matita config into CSS rules for tokens, modes and durations, root `data-*` attributes and an inline mode script; no imports, no React, same input gives the same output (see `docs/config-css.md`). A token value is dropped with one warning when it closes the rule, has a comment, has unbalanced `(`, `)`, `[`, `]` or quotes, or tries to load a resource (`url(`, `image-set(`, `@import`); the other tokens still emit.
+- **`@matita/icons/config` entry (experimental).** `defineMatita`, `resolveConfig`, `validateConfig`, `resolveMode`, `CONFIG_DEFAULTS` and the key lists, plain functions with no imports and no React. A config, or a list of configs from lowest to highest priority, resolves to one complete config; each value is checked on its own, so an invalid value falls back to the layer below. Numbers are clamped (`icons.size` to 1024, `icons.strokeWidth` to 24, durations to 60000 ms), `__proto__`, `constructor` and `prototype` keys in user maps are ignored, `icons.replace` glyphs must have the shape `{ ink: [[path, width?], ...], name?, dot? }`, and every problem is reported once (silent when `NODE_ENV` is `production`). `npm run size-check` guards the entry.
+- **`SketchIconProvider` takes a `config` prop.** Only the `icons` part of a Matita config is read (`size`, `strokeWidth`, `color`, `pencil`, `rough`, plus the fields later releases use); priority, lowest first: the provider above, `config`, the props on the provider, the props on an icon. A field the config leaves out keeps the value from the provider above; `pencil: 'auto'` sets nothing here. Without `config` nothing changes.
+- **Docs:** `docs/api.md` lists every public item of the package with its stability (freeze, open, experimental), and the README has a "Versioning" section: what counts as a breaking change, the deprecation rule (a renamed name stays as an alternate name for the whole 1.x line) and the supported Node and React versions. `release-check` can compare against the previous release (`--prev`) and fails when a public name is gone.
+
 ## 0.8.0 — 2026-12-19
 
 - **New glyphs:** 407 new glyphs (443 → 850), in these groups:
@@ -31,7 +38,7 @@ Changes to `@matita/icons`. While the package is on 0.x, a minor version adds gl
 - **New glyphs:** `bookmark-check`, `calendar-x` and `filter-x` (community requests #57, #58 and #59, drawn in #64). 440 → 443.
 - **Docs:** the package stays ESM only (decided for 0.8.0); the README now says `require()` works on Node 20.19+ and 22.12+ and how to use it with Jest.
 - **Alternate names:** 25 more old numbered and `-round` spellings that point at an existing glyph (`file-code-2`, `layers-2`, `share-2`, `undo-2`, `music-3`, and more; 102 → 127). `chart-bar-big` and `flask-round` are listed in `APPROXIMATE_ALIASES`. Names that draw something different (`*-dashed`, `circle-small`, `clock-1`, `repeat-1`) are not aliases and come as glyphs.
-- **shadcn/ui entry:** every `XIcon` component is also exported as the bare `X` (`Check`, `ChevronDown`, `X`, ...), so the bundler alias for the new-york and legacy styles finds every name; added `CircleIcon`, `LoaderCircleIcon`, `AudioWaveformIcon`, `ForwardIcon`, `LineChartIcon`, `SidebarIcon` and `SquareTerminalIcon` for the blocks. 166 components became 337.
+- **Components entry:** every `XIcon` component is also exported as the bare `X` (`Check`, `ChevronDown`, `X`, ...), so the bundler alias for the new-york and legacy styles finds every name; added `CircleIcon`, `LoaderCircleIcon`, `AudioWaveformIcon`, `ForwardIcon`, `LineChartIcon`, `SidebarIcon` and `SquareTerminalIcon` for the blocks. 166 components became 337.
 - **Right-to-left:** a `mirror` prop on the React icons draws the icon flipped horizontally, and `MIRROR` (and the `mirror` field of icons.json and keywords.json) lists the direction-aware glyphs. Default output is unchanged.
 - **CI:** the tests now also run against React 19 (the required `test` check is unchanged).
 - **Size budget:** `npm run size-check` fails CI if a single icon import grows. Measured today: `esm` entry 326 B minified (budget 400 B), `react` entry 4961 B (budget 6000 B); an alias costs the same as its glyph.

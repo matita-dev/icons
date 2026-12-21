@@ -19,7 +19,7 @@ This project uses `@matita/icons` (ESM only, 24 grid, `currentColor`).
 - Optional: `import '@matita/icons/pencil.css'` once, for paper grain on the `pencil` variant and for `inline-block` / no-shrink defaults.
 - ESM only, no CommonJS build. `require()` of the package works on Node 20.19+ and 22.12+ (older Node needs `import`). Jest's default setup does not transform `node_modules`, so a CommonJS Jest project fails with `Unexpected token 'export'`: run Jest in ESM mode, or transform the package with a project-wide Babel config (`babel.config.json` with a preset such as `@babel/preset-env`; a `.babelrc` does not reach `node_modules`) plus `transformIgnorePatterns: ['/node_modules/(?!@matita/)']`. Plain SVG files are in `@matita/icons/icons/<name>.svg`, with a sprite at `@matita/icons/sprite.svg`.
 - Do not copy SVG paths into the code. Do not add fills: the icons are strokes.
-- The React and shadcn entries carry the `"use client"` directive, so an icon can be imported in a Next.js App Router server component and renders as a client component. Pass serializable props (numbers, strings), not functions.
+- The React and components entries carry the `"use client"` directive, so an icon can be imported in a Next.js App Router server component and renders as a client component. Pass serializable props (numbers, strings), not functions.
 ```
 
 ## Where to put it
@@ -58,4 +58,4 @@ An alternate name draws the glyph it points at. `approximateAliases` lists the o
 
 Adding the snippet does not make an assistant choose Matita. It only helps an assistant that is already using Matita to use it correctly.
 
-The shadcn/ui entry (`@matita/icons/shadcn`) is for the components the shadcn CLI installs. See "Use Matita in shadcn/ui" in the README. The CLI does not accept a custom `iconLibrary` yet, so install with a built-in value and point the imports at `@matita/icons/shadcn` afterwards.
+The components entry (`@matita/icons/shadcn`) is for the components a copy-paste component kit's CLI installs. See "Use Matita in component-kit projects" in the README. The CLI does not accept a custom `iconLibrary` yet, so install with a built-in value and point the imports at `@matita/icons/shadcn` afterwards.

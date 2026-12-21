@@ -1,4 +1,4 @@
-/* Component names that shadcn/ui's CLI writes into installed components (the placeholder names its icon-library setting
+/* Component names that a copy-paste component kit's CLI writes into installed components (the placeholder names its icon-library setting
    resolves), and the Matita glyph or alternate name each one draws. 'ChevronDownIcon' is the export you import from
    '@matita/icons/shadcn'. The build turns every row into a real component; a row whose target does not exist fails the build. */
 export const SHADCN_ICONS = {
@@ -170,7 +170,7 @@ export const SHADCN_ICONS = {
   ZoomOutIcon: 'zoom-out',
   CircleIcon: 'circle',
   LoaderCircleIcon: 'loader',
-  /* names the shadcn blocks (sidebar-07, sidebar-10, sidebar-16 and others) import */
+  /* names the kit blocks (sidebar-07, sidebar-10, sidebar-16 and others) import */
   AudioWaveformIcon: 'audio-waveform',
   ForwardIcon: 'forward',
   LineChartIcon: 'line-chart',

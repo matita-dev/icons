@@ -42,15 +42,15 @@ export function Row() {
 \`\`\`
 
 - Every icon is exported as \`PascalCase\` and \`PascalCaseIcon\` (\`arrow-right\` is \`ArrowRight\` and \`ArrowRightIcon\`).
-- Next.js App Router: the React and shadcn entries carry the \`'use client'\` directive, so you can import an icon in a server component page and it renders as a client component. Pass props that can be serialized (numbers, strings), not functions.
+- Next.js App Router: the React and components entries carry the \`'use client'\` directive, so you can import an icon in a server component page and it renders as a client component. Pass props that can be serialized (numbers, strings), not functions.
 - Plain JavaScript: \`import { ${example[0]}, toSvg } from '@matita/icons'; toSvg(${example[0]}, { size: 24 })\`
 - By name, only when the name comes from data at run time: \`<SketchIcon name="search" />\`. It loads the whole set; named imports do not.
-- shadcn/ui: \`import { ChevronDownIcon } from '@matita/icons/shadcn'\` gives ${shadcnCount} components named like the icons the shadcn CLI writes into components.
+- Component-kit projects: \`import { ChevronDownIcon } from '@matita/icons/shadcn'\` gives ${shadcnCount} components named like the icons a copy-paste component kit's CLI writes into components.
 - Plain files: \`@matita/icons/icons/<name>.svg\`, \`@matita/icons/pencil/<name>.svg\`, \`@matita/icons/exact/<name>.svg\`, \`@matita/icons/sprite.svg\`.
 
 ## Size and stroke
 
-- Props: \`size\` (px, default 16; 24 in the shadcn entry), \`color\` (default \`currentColor\`), \`strokeWidth\` (default 1.6 on the 24 grid), \`pencil\` (loose pencil variant), \`title\` (accessible label).
+- Props: \`size\` (px, default 16; 24 in the components entry), \`color\` (default \`currentColor\`), \`strokeWidth\` (default 1.6 on the 24 grid), \`pencil\` (loose pencil variant), \`title\` (accessible label).
 - 16 suits text and buttons, 20 toolbars and navigation, 24 stand-alone icons. Set shared defaults once with \`<SketchIconProvider size={20}>\` instead of sizing icon by icon. For a heavier line use \`strokeWidth={2}\`.
 - Icons without \`title\` are hidden from screen readers: label an icon-only button with \`aria-label\` on the button.
 - Do not copy SVG paths into code and do not add fills: the icons are strokes.
