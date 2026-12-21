@@ -13,8 +13,9 @@ import { configToCss, rootAttrs, modeScript } from '@matita/icons/config-css';
 const glyph: SketchGlyphName = 'arrow-right';
 const alias: SketchIconName = 'house';
 const data: SketchIconData = drawIcon(glyph, { seed: 2, wobble: 0.5, defs: DEFS });
-const svg: string = toSvg(data, { size: 24, pencil: true, rough: 0.5, title: 'Next', attrs: { 'data-x': 1 } });
+const svg: string = toSvg(data, { size: 24, pencil: true, rough: 0.5, draw: true, title: 'Next', attrs: { 'data-x': 1 } });
 const paths: { d: string }[] = iconPaths(Search, { strokeWidth: 2 });
+export const order: (string | number | undefined)[] = iconPaths(Search, { draw: true }).flatMap(p => [p.pathLength, p.style]);
 export const element = (): SVGSVGElement => createElement(SearchIcon);
 export const swap = () => replaceIcons({ icons, aliases: ALIASES });
 export const lists = [names, MIRROR, APPROXIMATE_ALIASES, KEYWORDS.search, DEFAULTS.size, icons[glyph], ALIASES['house']];
@@ -27,7 +28,7 @@ export const configured = [mode, validateConfig(config), CONFIG_DEFAULTS.icons.s
 export const provided = <SketchIconProvider config={config}><ArrowRight /></SketchIconProvider>;
 
 const Custom: SketchIconComponent = createSketchIcon(data);
-const props: SketchIconProps = { size: 20, color: 'red', strokeWidth: 2, weight: 2, pencil: true, rough: 1, title: 'Go', mirror: true, className: 'x', onClick: () => {} };
+const props: SketchIconProps = { size: 20, color: 'red', strokeWidth: 2, weight: 2, pencil: true, rough: 1, title: 'Go', mirror: true, draw: true, className: 'x', onClick: () => {} };
 export const ui = (ref: React.RefObject<SVGSVGElement>) => (
   <SketchIconProvider size={20} pencil>
     <ArrowRight {...props} ref={ref} />
@@ -49,5 +50,7 @@ export const badName: SketchIconName = 'no-such-icon';
 export const badProp = <SketchIcon name="no-such-icon" />;
 // @ts-expect-error mirror is a boolean
 export const badMirror = <ArrowRight mirror="yes" />;
+// @ts-expect-error draw is a boolean
+export const badDraw = <ArrowRight draw={0.5} />;
 // @ts-expect-error wobble belongs to SketchIcon, not to the named components
 export const badWobble = <ArrowRight wobble={1} />;
