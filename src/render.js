@@ -25,13 +25,12 @@ export function iconPaths(icon, { strokeWidth = DEFAULTS.strokeWidth, pencil = f
   return lines.map(({ stroke, ...p }) => ({ ...p, pathLength: 1, style: `--matita-at:${order.indexOf(stroke)};--matita-of:${order.length}` }));
 }
 
-/** Accessibility attributes the caller set: an icon with any of these isn't decorative, so it isn't aria-hidden. */
+/** Is the icon named (aria-label, aria-labelledby) or given a role? Then it isn't decorative, so it isn't aria-hidden.
+    Other aria-* attributes (aria-describedby, aria-busy) don't name it: showing it would announce an image with no name. */
 export const a11yAttrs = (attrs = {}) => {
   const set = k => attrs[k] !== undefined && attrs[k] !== null && attrs[k] !== false && attrs[k] !== '';
-  return {
-    labelled: set('aria-label') || set('aria-labelledby'),
-    any: Object.keys(attrs).some(k => (k.startsWith('aria-') || k === 'role') && set(k))
-  };
+  const labelled = set('aria-label') || set('aria-labelledby');
+  return { labelled, any: labelled || set('role') };
 };
 
 /** Root <svg> attributes. */
@@ -84,7 +83,8 @@ export function createElement(icon, opts = {}, doc = globalThis.document) {
 
 /** Swap every <i data-sketch-icon="name"> (or any element) for its SVG.
     Pass `aliases` (the ALIASES export) to accept alternate names too.
-    Per-element overrides: data-size, data-stroke-width, data-color, data-pencil, data-rough, data-draw, data-title, class. */
+    Per-element overrides: data-size, data-stroke-width, data-color, data-pencil, data-rough, data-draw, data-title, class.
+    The element's own role and aria-* attributes move to the SVG, so a labelled placeholder stays labelled. */
 export function replaceIcons({ icons, aliases = {}, attr = 'data-sketch-icon', root = globalThis.document, ...opts } = {}) {
   if (!icons) throw new Error('replaceIcons: pass { icons }');
   const doc = root.ownerDocument || root;
@@ -100,6 +100,10 @@ export function replaceIcons({ icons, aliases = {}, attr = 'data-sketch-icon', r
     if ('draw' in d) o.draw = d.draw !== 'false';
     if (d.title) o.title = d.title;
     if (el.getAttribute('class')) o.class = [opts.class, el.getAttribute('class')].filter(Boolean).join(' ');
+    const a11y = {};
+    /* an aria-hidden placeholder with a title is the usual <i> habit: the title wins */
+    for (const { name: k, value } of el.attributes || []) if (k === 'role' || (k.startsWith('aria-') && !(k === 'aria-hidden' && o.title))) a11y[k] = value;
+    o.attrs = { ...opts.attrs, ...a11y };
     el.replaceWith(createElement(icon, o, doc));
   });
 }

@@ -52,7 +52,7 @@ export function Row() {
 
 - Props: \`size\` (px, default 16; 24 in the components entry), \`color\` (default \`currentColor\`), \`strokeWidth\` (default 1.6 on the 24 grid), \`pencil\` (loose pencil variant), \`title\` (accessible label).
 - 16 suits text and buttons, 20 toolbars and navigation, 24 stand-alone icons. Set shared defaults once with \`<MatitaIconProvider size={20}>\` instead of sizing icon by icon. For a heavier line use \`strokeWidth={2}\`.
-- Icons without \`title\` are hidden from screen readers: label an icon-only button with \`aria-label\` on the button.
+- Icons without \`title\` are hidden from screen readers: label an icon-only button with \`aria-label\` on the button, and never make the icon itself focusable.
 - Do not copy SVG paths into code and do not add fills: the icons are strokes.
 
 ## Names, alternate names and look-alikes
