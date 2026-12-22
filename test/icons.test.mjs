@@ -367,3 +367,13 @@ test('the Sketch names from before 1.0 are the same objects as the Matita names'
   assert.equal(R.SketchIcon, R.MatitaIcon);
   assert.equal(R.Matita, undefined, 'the matita glyph is gone, so the name is free');
 });
+
+test('alternate names have the same files and sprite symbol as their glyph', async () => {
+  const read = p => readFile(new URL(`../dist/${p}`, import.meta.url), 'utf8');
+  const sprite = await read('sprite.svg');
+  const symbol = id => sprite.match(new RegExp(`<symbol id="${id}"[^>]*>(.*)</symbol>`))?.[1];
+  for (const [alias, glyph] of Object.entries(lib.ALIASES)) {
+    for (const dir of ['svg', 'svg-pencil', 'svg-exact']) assert.equal(await read(`${dir}/${alias}.svg`), await read(`${dir}/${glyph}.svg`));
+    assert.ok(symbol(alias) && symbol(alias) === symbol(glyph), alias);
+  }
+});

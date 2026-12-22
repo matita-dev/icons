@@ -77,7 +77,7 @@ if (prevArg) {
     const old = join(prev, 'dist/icons.json'), cur = join(root, 'dist/icons.json');
     if (existsSync(old) && existsSync(cur)) {
       const a = JSON.parse(readFileSync(old, 'utf8')), b = JSON.parse(readFileSync(cur, 'utf8'));
-      const gone = Object.keys(a).filter(k => !(k in b));
+      const gone = Object.keys(a).filter(k => !(k in b) && !(k in (b.aliases || {}))); // a renamed glyph lives on as an alias
       if (gone.length) fail(`dist/icons.json: ${gone.length} key(s) removed since ${prevPkg.version}: ${gone.slice(0, 8).join(', ')}${gone.length > 8 ? ', ...' : ''}`);
       const goneAlias = Object.keys(a.aliases || {}).filter(k => !(k in (b.aliases || {})));
       if (goneAlias.length) fail(`icons.json aliases: ${goneAlias.length} removed since ${prevPkg.version}: ${goneAlias.slice(0, 8).join(', ')}`);

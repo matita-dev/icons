@@ -2,7 +2,7 @@
 
 Everything `@matita/icons` exposes, and how stable each part is. This is the list the 1.0 version policy
 (README, "Versioning") applies to. Checked against `package.json` and the built `dist/` of 0.7.0 plus the
-unreleased changes on `main` (440 glyphs, 127 alternate names, 337 components-entry components).
+unreleased changes on `main` (849 glyphs, 131 alternate names, 337 components-entry components).
 
 Status column:
 
@@ -10,14 +10,14 @@ Status column:
 - **Open**: may still change before 1.0; listed so the decision is made on purpose.
 - **Experimental**: shipped and usable, but not covered by the promise. May change in any minor version.
 
-Draft for approval: the status marks are a proposal until the owner signs off.
+Status marks approved on 2026-12-22, except the rows still marked Open.
 
 ## 1. Supported versions
 
 | Item | Value | Status |
 |---|---|---|
 | Module format | ESM only, no CommonJS build (`"type": "module"`); `require()` works on Node 20.19+ and 22.12+ | Freeze |
-| Node (engines) | `>=18` for the package; CI runs on Node 22 | Open: say whether 18 stays supported (it is end of life) |
+| Node (engines) | `>=20` for the package; CI runs on Node 22 | Freeze |
 | React (peer) | `>=17`, optional peer (the main, engine and SVG entries do not need React); CI runs React 18 and 19 | Freeze the range, may only widen |
 | TypeScript | types ship in the package (`typesVersions` for `react`, `shadcn`, `engine`) | Freeze |
 | Side effects | `sideEffects: ["*.css"]`; JS modules are tree-shakable | Freeze |
@@ -31,36 +31,36 @@ Draft for approval: the status marks are a proposal until the owner signs off.
 | `@matita/icons/react` | `dist/react/index.js` | React components, `MatitaIcon`, `MatitaIconProvider`, `MatitaIconContext`, `createMatitaIcon` | Freeze |
 | `@matita/icons/shadcn` | `dist/react/shadcn.js` | 337 components named like the icons a component kit's CLI writes (list in `src/shadcn-names.js`) | Freeze the entry and existing names; names may be added |
 | `@matita/icons/engine` | `dist/esm/engine.js` | `DEFS`, `names`, `drawIcon`, `drawSource`, `sketchify`, `exact`, `hash`, `prng` | `drawIcon`, `DEFS`, `names`: Freeze. `drawSource`, `sketchify`, `exact`, `hash`, `prng`: Experimental |
-| `@matita/icons/config` | `dist/esm/config.js` | `defineMatita`, `resolveConfig`, `validateConfig`, `resolveMode`, `CONFIG_DEFAULTS`, key lists (`MODES`, `GRIDS`, `LABEL_KEYS`, ...); no imports, no React; types in `config.d.ts` (needs TypeScript 5.0+) | Experimental until 0.9.0. Open before the freeze: `components` as an open map; icon stroke = `icons.strokeWidth` x `look.lineWeight` in ui `Icon` is awaiting owner confirmation |
-| `@matita/icons/config-css` | `dist/esm/config-css.js` | `configToCss`, `rootAttrs`, `modeScript`: a config to CSS text, root `data-*` attributes and a mode script; no imports, no React; token values may not load external resources or have unbalanced brackets or quotes; types in `config-css.d.ts` | Experimental until 0.9.0 |
+| `@matita/icons/config` | `dist/esm/config.js` | `defineMatita`, `resolveConfig`, `validateConfig`, `resolveMode`, `CONFIG_DEFAULTS`, key lists (`MODES`, `GRIDS`, `LABEL_KEYS`, ...); no imports, no React; types in `config.d.ts` (needs TypeScript 5.0+) | Experimental. Open before it freezes: `components` as an open map; icon stroke = `icons.strokeWidth` x `look.lineWeight` in ui `Icon` is awaiting owner confirmation |
+| `@matita/icons/config-css` | `dist/esm/config-css.js` | `configToCss`, `rootAttrs`, `modeScript`: a config to CSS text, root `data-*` attributes and a mode script; no imports, no React; token values may not load external resources or have unbalanced brackets or quotes; types in `config-css.d.ts` | Experimental |
 | `@matita/icons/icons/<name>.svg` | `dist/svg/<name>.svg` | standalone ink SVG, 24 px | Freeze the path pattern |
 | `@matita/icons/pencil/<name>.svg` | `dist/svg-pencil/<name>.svg` | pencil variant with built-in grain filter | Freeze the path pattern; the look is Experimental |
 | `@matita/icons/exact/<name>.svg` | `dist/svg-exact/<name>.svg` | wobble 0 (exact shapes) | Freeze the path pattern |
-| `@matita/icons/sprite.svg` | `dist/sprite.svg` | `<symbol id="<name>">` per glyph | Freeze file and id rule (id = glyph name) |
+| `@matita/icons/sprite.svg` | `dist/sprite.svg` | `<symbol id="<name>">` per glyph and per alternate name | Freeze file and id rule (id = name) |
 | `@matita/icons/icons.json` | `dist/icons.json` | glyph data plus reserved fields (section 6) | Freeze the reserved fields; per-glyph path data is not frozen |
 | `@matita/icons/keywords.json` | `dist/keywords.json` | search words per glyph plus reserved fields (section 6) | Freeze the shape; words may grow |
 | `@matita/icons/llms.txt`, `llms-full.txt` | `dist/llms*.txt` | text guides for AI assistants | Experimental (content), Freeze (file names) |
 | `@matita/icons/pencil.css` | `dist/pencil.css` | paper grain for the pencil variant and the zero-specificity layout defaults | Freeze the selectors and the `--matita-grain` property; grain values are Experimental |
 | `@matita/icons/package.json` | `package.json` | metadata | Freeze |
-| CDN builds | `unpkg` / `jsdelivr`: `dist/umd/sketch-icons.min.js`, global `SketchIcons` (the main entry) | script-tag use | Freeze the global name; file path is Open (file is not in `exports`) |
+| CDN builds | `unpkg` / `jsdelivr`: `dist/umd/sketch-icons.min.js`, global `SketchIcons` (the main entry) | script-tag use | Freeze the global name and the file path (also in `exports`) |
 
-Anything not in `exports` (for example `@matita/icons/dist/...`, `src/...`) is private.
+Anything not in `exports` (for example other `@matita/icons/dist/...` paths, `src/...`) is private.
 
 ## 3. Names
 
 | Rule | Status |
 |---|---|
 | A glyph name is lowercase kebab-case, ASCII letters, digits and `-`; it is the key in `icons`, `names`, `icons.json`, `keywords.json`, the file name in the SVG folders and the sprite symbol id | Freeze |
-| Each glyph is exported as `PascalCase` and `PascalCaseIcon` from the main, React and (where listed) components entries (`arrow-right` is `ArrowRight` and `ArrowRightIcon`; digits stay, so `trash-2` is `Trash2`) | Freeze |
-| An alternate name (`ALIASES`, 127 today) is exported as `X` and `XIcon`, accepted by `<MatitaIcon name>`, `replaceIcons({ aliases })` and the `MatitaIconName` type; it has no `icons[...]` entry, no SVG file and no sprite id | Open: see open question 2 |
+| Each glyph is exported as `PascalCase` and `PascalCaseIcon` from the main, React and (where listed) components entries (`arrow-right` is `ArrowRight` and `ArrowRightIcon`; digits stay, so `heading-1` is `Heading1`) | Freeze |
+| An alternate name (`ALIASES`, 131 today) is exported as `X` and `XIcon`, accepted by `<MatitaIcon name>`, `replaceIcons({ aliases })` and the `MatitaIconName` type; it has the same SVG files and sprite id as its glyph, but no `icons[...]` entry of its own (look it up through `ALIASES`) | Freeze |
 | `APPROXIMATE_ALIASES` marks aliases whose glyph is the closest match, not the same drawing | Freeze the export; membership may change |
 | A glyph name may not equal an alternate name (lint fails the build); `aliases`, `approximateAliases` and `mirror` are reserved and can never be glyph names | Freeze |
 | Existing glyph names stay valid forever (a rename keeps the old name as an alias) | Freeze |
 | Naming rules for new glyphs: subject first, then modifier; no numbers; direction last (CONTRIBUTING, "Naming") | Freeze for new names |
 | Sets of names: adding glyphs and aliases | not breaking |
 
-Exceptions that exist today (numbers, faces without `face-`, `chart-bar` drawing columns) are listed in the naming
-audit (Spunto T316) and may be renamed before 1.0.
+The naming audit is done: five numbered glyphs were renamed in 0.9.0 (see the CHANGELOG). The other exceptions stay as they are
+(numbers with a meaning such as `heading-1` and `clock-2`, `building-2`, faces without `face-`, `chart-bar` drawing columns).
 
 ## 4. React props
 
@@ -72,12 +72,12 @@ passed to the `<svg>` element (`aria-*`, `data-*`, `role`, `onClick`, `ref`, `id
 | `size` | `number \| string` | `16` (components entry: `24`) | `width` and `height` of the svg | Freeze (defaults included) |
 | `color` | string | `currentColor` | sets `stroke` | Freeze |
 | `strokeWidth` | `number \| string` | `1.6` | on the 24 grid | Freeze |
-| `weight` | number | none | alias of `strokeWidth`; `strokeWidth` wins when both are set | Open: drop or keep (one spelling is enough for 1.0) |
+| `weight` | number | none | alias of `strokeWidth`; `strokeWidth` wins when both are set | Freeze |
 | `pencil` | boolean | `false` | two or three loose lines per stroke | Freeze the prop; the drawing is Experimental |
 | `rough` | number 0..1 | `0` | pencil texture level, only with `pencil` and `pencil.css` | Experimental |
 | `title` | string | none | adds `<title>`, `role="img"`, `aria-label` | Freeze |
 | `mirror` | boolean | `false` | flips horizontally for right-to-left layouts; default output unchanged | Freeze |
-| `draw` | boolean | `false` | draw-on animation: one path per line with its order, driven by the CSS variable `--matita-draw` (0 to 1, default 1) from `pencil.css`; default output unchanged. The prop and the variable name freeze; the pacing and the `--matita-at` / `--matita-of` variables are internal | Experimental (proposed: Freeze for 1.0) |
+| `draw` | boolean | `false` | draw-on animation: one path per line with its order, driven by the CSS variable `--matita-draw` (0 to 1, default 1) from `pencil.css`; default output unchanged. The prop and the variable name freeze; the pacing and the `--matita-at` / `--matita-of` variables are internal | Freeze |
 | `className`, `style` | as React | none | `className` is appended to `sketch-icon sketch-icon-<name>`; a `style` you pass wins over `overflow:visible`; no inline `display` or `flex` | Freeze |
 | `children` | node | none | rendered after the paths | Freeze |
 | `ref` | ref to `SVGSVGElement` | none | components use `forwardRef` | Freeze |
@@ -135,7 +135,8 @@ Written on every svg by the React components and by `toSvg` / `createElement`:
 | `class="sketch-icon sketch-icon-<name>"` | `<name>` is the glyph name (alternate names resolve to the glyph) | Freeze |
 | `data-sketch` | marks every Matita svg | Freeze |
 | `data-sketch-pencil` | present for the pencil variant | Freeze |
-| `data-sketch-draw` | only with `draw` | Experimental |
+| `data-sketch-draw` | only with `draw` | Freeze |
+| `--matita-draw` (CSS custom property, 0 to 1, default 1) | how much of a `draw` icon is drawn; set on the icon or an ancestor | Freeze |
 | `data-sketch-rough="1"` or `"2"` | texture level, only when `pencil` and `rough` > 0 | Experimental |
 | `--matita-grain` (CSS custom property, 0 to 1, default 1) | dials the pencil grain; set on the icon or an ancestor | Freeze |
 | `:where(svg.sketch-icon)` rule in `pencil.css`: `display:inline-block; flex:none`, zero specificity | layout defaults, always overridable | Freeze (zero specificity is part of the promise) |
@@ -160,15 +161,12 @@ The inline `defs.js` sources and their order, the exact path numbers and stroke 
 the grain filter values, `llms*.txt` wording, `dist/` file layout other than the paths in section 2, the site, the
 workshop and the Figma, Iconify and CDN copies.
 
-## 10. Open questions for the owner
+## 10. Still open
 
-1. Node 18 in `engines` (end of life): drop to `>=20` before 1.0?
-2. Alternate names and files: aliases are components and type names but have no SVG file, sprite id or `icons[...]`
-   entry. If a glyph is renamed and the old name becomes an alias, `icons/<old>.svg`, `#<old>` in the sprite and
-   `icons['<old>']` stop working. Decide: emit alias SVG files and sprite ids (cost: about 127 more files), or state
-   that aliases are import names only and that a rename is therefore a breaking change for file and sprite users.
-   This decides whether the naming renames (T316) can happen after 1.0.
-3. `weight` and `strokeWidth`: keep both or deprecate `weight`.
-4. Determinism across versions: promise only "same name and seed draw the same within a version" (proposed), or freeze drawings (it would forbid redraws, which the policy says are not breaking).
-5. `rough` and the pencil texture: ship as Experimental (proposed) or freeze.
-6. `unpkg` / `jsdelivr` path `dist/umd/sketch-icons.min.js` is not in `exports`: freeze it or add it.
+1. `iconPaths`: freeze it, or mark it Experimental because it is low level.
+2. The shape of `MatitaIconContext` (the provider and its five keys are frozen).
+3. Config: `components` as an open map, and icon stroke = `icons.strokeWidth` x `look.lineWeight` in the ui `Icon`.
+
+Decided on 2026-12-22: Node 20 and newer; alternate names get SVG files and sprite ids; `weight` stays next to
+`strokeWidth`; the same name and seed draw the same within one version only; `rough` and the pencil texture stay
+Experimental; the CDN file path is frozen; the `draw` prop and `--matita-draw` are frozen.

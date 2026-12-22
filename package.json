@@ -81,6 +81,7 @@
     "./llms.txt": "./dist/llms.txt",
     "./llms-full.txt": "./dist/llms-full.txt",
     "./pencil.css": "./dist/pencil.css",
+    "./dist/umd/sketch-icons.min.js": "./dist/umd/sketch-icons.min.js",
     "./package.json": "./package.json"
   },
   "files": [
@@ -121,6 +122,6 @@
     "typescript": "~5.9"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   }
 }
