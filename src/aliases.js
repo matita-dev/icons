@@ -4,6 +4,13 @@
    icons.json and keywords.json, and widens the `MatitaIconName` type. `scripts/lint.mjs` checks that the target exists
    and that no alias is also a glyph name. When a glyph with an alias's name is drawn later, delete the alias. */
 export const ALIASES = {
+  /* former names of our own glyphs, renamed in 0.9.0: these stay for the whole 1.x line */
+  'trash-2': 'trash-lines',
+  'volume-1': 'volume-low',
+  'volume-2': 'volume-high',
+  'chart-pie-2': 'chart-pie-slice',
+  'prescription-2': 'prescription-sheet',
+
   /* spellings new code is likely to import */
   'chart-column': 'chart-bar',
   'chart-column-increasing': 'chart-bar',

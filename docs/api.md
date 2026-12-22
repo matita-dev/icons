@@ -2,7 +2,7 @@
 
 Everything `@matita/icons` exposes, and how stable each part is. This is the list the 1.0 version policy
 (README, "Versioning") applies to. Checked against `package.json` and the built `dist/` of 0.7.0 plus the
-unreleased changes on `main` (440 glyphs, 127 alternate names, 337 components-entry components).
+unreleased changes on `main` (849 glyphs, 131 alternate names, 337 components-entry components).
 
 Status column:
 
@@ -51,16 +51,16 @@ Anything not in `exports` (for example other `@matita/icons/dist/...` paths, `sr
 | Rule | Status |
 |---|---|
 | A glyph name is lowercase kebab-case, ASCII letters, digits and `-`; it is the key in `icons`, `names`, `icons.json`, `keywords.json`, the file name in the SVG folders and the sprite symbol id | Freeze |
-| Each glyph is exported as `PascalCase` and `PascalCaseIcon` from the main, React and (where listed) components entries (`arrow-right` is `ArrowRight` and `ArrowRightIcon`; digits stay, so `trash-2` is `Trash2`) | Freeze |
-| An alternate name (`ALIASES`, 126 today) is exported as `X` and `XIcon`, accepted by `<MatitaIcon name>`, `replaceIcons({ aliases })` and the `MatitaIconName` type; it has the same SVG files and sprite id as its glyph, but no `icons[...]` entry of its own (look it up through `ALIASES`) | Freeze |
+| Each glyph is exported as `PascalCase` and `PascalCaseIcon` from the main, React and (where listed) components entries (`arrow-right` is `ArrowRight` and `ArrowRightIcon`; digits stay, so `heading-1` is `Heading1`) | Freeze |
+| An alternate name (`ALIASES`, 131 today) is exported as `X` and `XIcon`, accepted by `<MatitaIcon name>`, `replaceIcons({ aliases })` and the `MatitaIconName` type; it has the same SVG files and sprite id as its glyph, but no `icons[...]` entry of its own (look it up through `ALIASES`) | Freeze |
 | `APPROXIMATE_ALIASES` marks aliases whose glyph is the closest match, not the same drawing | Freeze the export; membership may change |
 | A glyph name may not equal an alternate name (lint fails the build); `aliases`, `approximateAliases` and `mirror` are reserved and can never be glyph names | Freeze |
 | Existing glyph names stay valid forever (a rename keeps the old name as an alias) | Freeze |
 | Naming rules for new glyphs: subject first, then modifier; no numbers; direction last (CONTRIBUTING, "Naming") | Freeze for new names |
 | Sets of names: adding glyphs and aliases | not breaking |
 
-Exceptions that exist today (numbers, faces without `face-`, `chart-bar` drawing columns) are listed in the naming
-audit (Spunto T316) and may be renamed before 1.0.
+The naming audit is done: five numbered glyphs were renamed in 0.9.0 (see the CHANGELOG). The other exceptions stay as they are
+(numbers with a meaning such as `heading-1` and `clock-2`, `building-2`, faces without `face-`, `chart-bar` drawing columns).
 
 ## 4. React props
 

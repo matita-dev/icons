@@ -151,7 +151,7 @@ export const SHADCN_ICONS = {
   TerminalSquareIcon: 'square-terminal',
   ThumbsDownIcon: 'thumbs-down',
   ThumbsUpIcon: 'thumbs-up',
-  Trash2Icon: 'trash-2',
+  Trash2Icon: 'trash-lines',
   TrashIcon: 'trash',
   TrendingDownIcon: 'trending-down',
   TrendingUpIcon: 'trending-up',

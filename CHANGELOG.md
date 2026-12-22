@@ -6,6 +6,7 @@ Changes to `@matita/icons`. While the package is on 0.x, a minor version adds gl
 
 - **Breaking: the `matita` glyph is now `pencil`.** `pencil` takes its drawing (also seen through `edit-2`, `pen` and `PencilIcon`), and `matita` is gone: use `pencil` instead of `name="matita"` or `Matita`. `MatitaIcon` is now the by-name component.
 - **Redrawn:** pencil.
+- **Renamed:** `trash-2` → `trash-lines`, `volume-1` → `volume-low`, `volume-2` → `volume-high`, `chart-pie-2` → `chart-pie-slice`, `prescription-2` → `prescription-sheet`. The old names stay as alternate names for the whole 1.x line: imports, `<MatitaIcon name>`, SVG files and sprite ids keep working. Only a direct lookup such as `icons['trash-2']`, or that key in `icons.json`, needs the new name. The hand follows the name, so these five lines wobble slightly differently.
 - **Breaking: Node 20 and newer.** Node 18 is end of life; `engines` now says `>=20`.
 - **Files for alternate names.** Every alternate name has its own SVG in `icons/`, `pencil/` and `exact/` and its own sprite id, the same drawing as its glyph, so a renamed glyph keeps its old path. If you read a whole folder, skip the names in `aliases` of `icons.json`.
 - **`MIRROR` covers the 0.8.0 glyphs.** 21 more direction-aware glyphs (side panels, big arrows, replies, calls and more); `external-link` and `toggle-right` are off the list, because apps differ on them.

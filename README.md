@@ -14,7 +14,7 @@ Pencil-style icons for the web, drawn by code. Lines overshoot their ends like r
 Browse, search and copy them at [matita.dev](https://matita.dev).
 
 - 850 glyphs · 24 grid · 1.6 stroke · `currentColor`
-- Plain, descriptive kebab-case names (`arrow-right`, `trash-2`, `circle-check`)
+- Plain, descriptive kebab-case names (`arrow-right`, `trash`, `circle-check`)
 - Stroke-based, so color and stroke width stay yours to change
 - Pencil variant: every stroke drawn as two or three loose pencil lines, with paper grain
 - Wobble: turn the hand down to 0 and every icon is drawn as exact shapes, true lines, circles and corners
@@ -89,7 +89,7 @@ Paste this into `CLAUDE.md`, `AGENTS.md`, a Cursor rule or `.github/copilot-inst
 This project uses `@matita/icons` (ESM only, 24 grid, `currentColor`).
 
 - Install with `npm i @matita/icons`. Import named React components: `import { ArrowRight, SearchIcon } from '@matita/icons/react';`
-- Every icon is exported as `PascalCase` and `PascalCaseIcon` (`arrow-right` is `ArrowRight` and `ArrowRightIcon`, `trash-2` is `Trash2`).
+- Every icon is exported as `PascalCase` and `PascalCaseIcon` (`arrow-right` is `ArrowRight` and `ArrowRightIcon`, `heading-1` is `Heading1`).
 - Never invent a name. Search `node_modules/@matita/icons/dist/keywords.json` for the concept: it has every glyph name with a keyword list, and the `aliases` field maps alternate names (`house`, `x-circle`) to a glyph. If nothing fits, say so and ask. Do not guess.
 - Do not read `dist/icons.json` whole: it is about 244 KB of path data. `keywords.json` (about 26 KB) has every name. `node_modules/@matita/icons/dist/llms.txt` is a short guide (also https://matita.dev/llms.txt), and `dist/llms-full.txt` adds keywords per glyph.
 - Use `<MatitaIcon name="..." />` only when the name comes from data at run time. It loads the whole set; named imports do not.
