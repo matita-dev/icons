@@ -128,6 +128,7 @@ export interface MatitaIconOptions {
 }
 ${oldTypes(['GlyphName', 'AliasName', 'IconName', 'IconData', 'IconOptions'])}
 export declare const DEFAULTS: Required<Pick<MatitaIconOptions, 'size' | 'color' | 'strokeWidth' | 'pencil'>>;
+/** Experimental: the raw paths of an icon. Low level, may change in a minor version; prefer \`toSvg\` or the components. */
 export declare function iconPaths(icon: MatitaIconData, opts?: Pick<MatitaIconOptions, 'strokeWidth' | 'pencil' | 'rough' | 'draw'>): { d: string; 'stroke-width': number; 'stroke-opacity'?: number; pathLength?: number; style?: string }[];
 export declare function iconAttrs(icon: MatitaIconData, opts?: MatitaIconOptions): Record<string, string | number>;
 export declare function toSvg(icon: MatitaIconData, opts?: MatitaIconOptions): string;
@@ -180,6 +181,7 @@ export interface MatitaIconProps extends Omit<React.SVGProps<SVGSVGElement>, 're
 }
 export type MatitaIconComponent = React.ForwardRefExoticComponent<MatitaIconProps & React.RefAttributes<SVGSVGElement>>;
 ${oldTypes(['IconProps', 'IconComponent'])}
+/** What the provider passes down. These five keys are stable; later versions may add keys. */
 export declare const MatitaIconContext: React.Context<Pick<MatitaIconProps, 'size' | 'color' | 'strokeWidth' | 'pencil' | 'rough'>>;
 /** Defaults for the icons below it. Lowest to highest priority: the provider above, \`config\` (only its \`icons\` part is read), these props. Props on an icon win over all. */
 export declare function MatitaIconProvider(props: Pick<MatitaIconProps, 'size' | 'color' | 'strokeWidth' | 'pencil' | 'rough'> & { config?: import('../esm/config.js').MatitaConfig; children?: React.ReactNode }): React.JSX.Element;
