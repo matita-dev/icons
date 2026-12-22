@@ -7,10 +7,9 @@ unreleased changes on `main` (849 glyphs, 131 alternate names, 337 components-en
 Status column:
 
 - **Freeze**: part of the 1.0 promise. Changing it is a breaking change (major version).
-- **Open**: may still change before 1.0; listed so the decision is made on purpose.
 - **Experimental**: shipped and usable, but not covered by the promise. May change in any minor version.
 
-Status marks approved on 2026-12-22, except the rows still marked Open.
+Status marks approved on 2026-12-22. Nothing is left open for 1.0.
 
 ## 1. Supported versions
 
@@ -31,7 +30,7 @@ Status marks approved on 2026-12-22, except the rows still marked Open.
 | `@matita/icons/react` | `dist/react/index.js` | React components, `MatitaIcon`, `MatitaIconProvider`, `MatitaIconContext`, `createMatitaIcon` | Freeze |
 | `@matita/icons/shadcn` | `dist/react/shadcn.js` | 337 components named like the icons a component kit's CLI writes (list in `src/shadcn-names.js`) | Freeze the entry and existing names; names may be added |
 | `@matita/icons/engine` | `dist/esm/engine.js` | `DEFS`, `names`, `drawIcon`, `drawSource`, `sketchify`, `exact`, `hash`, `prng` | `drawIcon`, `DEFS`, `names`: Freeze. `drawSource`, `sketchify`, `exact`, `hash`, `prng`: Experimental |
-| `@matita/icons/config` | `dist/esm/config.js` | `defineMatita`, `resolveConfig`, `validateConfig`, `resolveMode`, `CONFIG_DEFAULTS`, key lists (`MODES`, `GRIDS`, `LABEL_KEYS`, ...); no imports, no React; types in `config.d.ts` (needs TypeScript 5.0+) | Experimental. Open before it freezes: `components` as an open map; icon stroke = `icons.strokeWidth` x `look.lineWeight` in ui `Icon` is awaiting owner confirmation |
+| `@matita/icons/config` | `dist/esm/config.js` | `defineMatita`, `resolveConfig`, `validateConfig`, `resolveMode`, `CONFIG_DEFAULTS`, key lists (`MODES`, `GRIDS`, `LABEL_KEYS`, ...); no imports, no React; types in `config.d.ts` (needs TypeScript 5.0+) | Experimental. To settle before it freezes: `components` as an open map; icon stroke = `icons.strokeWidth` x `look.lineWeight` in ui `Icon` is awaiting owner confirmation |
 | `@matita/icons/config-css` | `dist/esm/config-css.js` | `configToCss`, `rootAttrs`, `modeScript`: a config to CSS text, root `data-*` attributes and a mode script; no imports, no React; token values may not load external resources or have unbalanced brackets or quotes; types in `config-css.d.ts` | Experimental |
 | `@matita/icons/icons/<name>.svg` | `dist/svg/<name>.svg` | standalone ink SVG, 24 px | Freeze the path pattern |
 | `@matita/icons/pencil/<name>.svg` | `dist/svg-pencil/<name>.svg` | pencil variant with built-in grain filter | Freeze the path pattern; the look is Experimental |
@@ -92,7 +91,7 @@ Other React exports:
 
 | Export | Status |
 |---|---|
-| `MatitaIconProvider` (props `size`, `color`, `strokeWidth`, `pencil`, `rough`, `children`; nested providers merge) and `MatitaIconContext` | Freeze the provider and its five keys; `MatitaIconContext` shape Open |
+| `MatitaIconProvider` (props `size`, `color`, `strokeWidth`, `pencil`, `rough`, `children`; nested providers merge) and `MatitaIconContext` | Freeze both names and the five keys (`size`, `color`, `strokeWidth`, `pencil`, `rough`). New keys may be added to the context value in a minor version, so read the keys you need and do not rely on the full shape |
 | `createMatitaIcon(iconData)` | Freeze |
 | `SketchIcon`, `SketchIconProvider`, `SketchIconContext`, `createSketchIcon` and the `Sketch*` types: the names from before 1.0, the same objects as the `Matita*` ones (`SketchIcon` is `MatitaIcon`) | Deprecated; kept for the whole 1.x line |
 | `MatitaIcon.names`, `MatitaIcon.has(name)` | Freeze |
@@ -108,7 +107,7 @@ Precedence for size, color, strokeWidth, pencil, rough: prop, then provider, the
 | `toSvgInner(icon, opts)` | paths only (for sprites and wrappers) | Freeze |
 | `createElement(icon, opts, doc?)` | DOM `SVGSVGElement` | Freeze |
 | `iconAttrs(icon, opts)` | root svg attributes | Freeze |
-| `iconPaths(icon, opts)` | `{ d, 'stroke-width', 'stroke-opacity'? }[]` | Open: low level, may move to Experimental |
+| `iconPaths(icon, opts)` | `{ d, 'stroke-width', 'stroke-opacity'? }[]` | Experimental: low level, follows the engine; use the components or `toSvg` |
 | `replaceIcons({ icons, aliases?, attr?, root?, ...opts })` | swaps `[data-sketch-icon]` elements for svgs | Freeze |
 | `DEFAULTS` | `{ size: 16, color: 'currentColor', strokeWidth: 1.6, pencil: false }` | Freeze |
 | `icons`, `names`, `KEYWORDS`, `ALIASES`, `APPROXIMATE_ALIASES`, `MIRROR` | data maps and lists (glyphs only in `icons` and `names`) | Freeze |
@@ -161,12 +160,10 @@ The inline `defs.js` sources and their order, the exact path numbers and stroke 
 the grain filter values, `llms*.txt` wording, `dist/` file layout other than the paths in section 2, the site, the
 workshop and the Figma, Iconify and CDN copies.
 
-## 10. Still open
-
-1. `iconPaths`: freeze it, or mark it Experimental because it is low level.
-2. The shape of `MatitaIconContext` (the provider and its five keys are frozen).
-3. Config: `components` as an open map, and icon stroke = `icons.strokeWidth` x `look.lineWeight` in the ui `Icon`.
+## 10. Decisions
 
 Decided on 2026-12-22: Node 20 and newer; alternate names get SVG files and sprite ids; `weight` stays next to
 `strokeWidth`; the same name and seed draw the same within one version only; `rough` and the pencil texture stay
-Experimental; the CDN file path is frozen; the `draw` prop and `--matita-draw` are frozen.
+Experimental; the CDN file path is frozen; the `draw` prop and `--matita-draw` are frozen; `iconPaths` is
+Experimental; `MatitaIconContext` and its five keys are frozen and may gain keys. The config entries stay Experimental, so
+`components` as an open map and the icon stroke rule are settled when they freeze, not for 1.0.
