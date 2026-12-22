@@ -46,7 +46,7 @@ toSvg(Ruler, { size: 24 });               // SVG string
 <script>SketchIcons.replaceIcons({ icons: SketchIcons.icons });</script>
 ```
 
-Plain files: `@matita/icons/icons/<name>.svg`, `@matita/icons/pencil/<name>.svg`, `@matita/icons/exact/<name>.svg`, `@matita/icons/sprite.svg`, `@matita/icons/icons.json`. For the pencil grain, import `@matita/icons/pencil.css` (the `pencil/<name>.svg` files have it built in).
+Plain files: `@matita/icons/icons/<name>.svg`, `@matita/icons/pencil/<name>.svg`, `@matita/icons/exact/<name>.svg`, `@matita/icons/sprite.svg`, `@matita/icons/icons.json`. Alternate names have files and sprite ids too. For the pencil grain, import `@matita/icons/pencil.css` (the `pencil/<name>.svg` files have it built in).
 
 `@matita/icons/pencil.css` also sets the icons' default layout (`display:inline-block; flex:none`) at zero specificity, so your own classes (`hidden`, `block`, `shrink`) still win. Without that import, icons use browser defaults: add `shrink-0` (and `min-w-0` on the text beside them) in flex rows.
 
@@ -233,7 +233,7 @@ Matita follows [semver](https://semver.org). From 1.0.0 the public API listed in
 
 **Deprecation.** A renamed or retired glyph name keeps working as an alternate name for at least the whole 1.x line. A name that is deprecated is listed in the changelog and `ALIASES` first; it is removed only in a major version.
 
-**Supported versions.** Node 18 and newer, as in `engines` (the package is ESM only), React 17 and newer as an optional peer (CI runs 18 and 19). Dropping a supported version is a major change.
+**Supported versions.** Node 20 and newer, as in `engines` (the package is ESM only), React 17 and newer as an optional peer (CI runs 18 and 19). Dropping a supported version is a major change.
 
 ## Open source promise
 

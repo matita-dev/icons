@@ -40,15 +40,19 @@ const GRAIN = '<defs><filter id="matita-grain" filterUnits="userSpaceOnUse" x="-
   + '<feTurbulence type="fractalNoise" baseFrequency="2.4" numOctaves="2" seed="5" result="noise"/>'
   + '<feColorMatrix in="noise" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 0 0 0 2.6" result="tooth"/>'
   + '<feComposite in="SourceGraphic" in2="tooth" operator="in"/></filter></defs>';
+/* every alternate name gets the same files and sprite symbol as its glyph, so renaming a glyph never breaks a file path or a sprite id */
+const fileNames = Object.fromEntries(names.map(n => [n, [n]]));
+for (const a of aliasNames) fileNames[ALIASES[a]].push(a);
 for (const n of names) {
-  await write(dist(`svg/${n}.svg`), toSvg(icons[n], { size: 24 }) + '\n');
-  await write(dist(`svg-exact/${n}.svg`), toSvg(drawIcon(n, { wobble: 0 }), { size: 24 }) + '\n');
-  await write(dist(`svg-pencil/${n}.svg`), toSvg(icons[n], { size: 24, pencil: true })
-    .replace(/^<svg [^>]*>/, s => s + GRAIN + '<g filter="url(#matita-grain)">').replace(/<\/svg>$/, '</g></svg>') + '\n');
+  const put = async (dir, svg) => { for (const f of fileNames[n]) await write(dist(`${dir}/${f}.svg`), svg + '\n'); };
+  await put('svg', toSvg(icons[n], { size: 24 }));
+  await put('svg-exact', toSvg(drawIcon(n, { wobble: 0 }), { size: 24 }));
+  await put('svg-pencil', toSvg(icons[n], { size: 24, pencil: true })
+    .replace(/^<svg [^>]*>/, s => s + GRAIN + '<g filter="url(#matita-grain)">').replace(/<\/svg>$/, '</g></svg>'));
 }
 await write(dist('sprite.svg'),
   `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n` +
-  names.map(n => `<symbol id="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" overflow="visible">${toSvgInner(icons[n])}</symbol>`).join('\n') +
+  [...names, ...aliasNames].map(n => `<symbol id="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" overflow="visible">${toSvgInner(icons[ALIASES[n] ?? n])}</symbol>`).join('\n') +
   `\n</svg>\n`);
 /* both JSON files are one entry per glyph, then three reserved fields: aliases (alternate name -> glyph), approximateAliases and mirror (direction-aware glyphs) */
 await write(dist('icons.json'), js({ ...icons, aliases: ALIASES, approximateAliases: APPROXIMATE_ALIASES, mirror: MIRROR }) + '\n');
