@@ -97,6 +97,8 @@ test('icons are aria-hidden only when no label or role is passed', () => {
     { name: 'aria-label', attrs: { 'aria-label': 'Delete' }, hidden: false, role: 'img' },
     { name: 'empty aria-label', attrs: { 'aria-label': '' }, hidden: true, role: undefined },
     { name: 'aria-labelledby', attrs: { 'aria-labelledby': 'trash-label' }, hidden: false, role: 'img' },
+    { name: 'other aria only', attrs: { 'aria-describedby': 'x', 'aria-busy': 'true' }, hidden: true, role: undefined },
+    { name: 'own aria-hidden', attrs: { 'aria-hidden': 'true', 'aria-label': 'Delete' }, hidden: true, role: 'img' },
     { name: 'own role', attrs: { role: 'presentation' }, hidden: false, role: 'presentation' }
   ];
   for (const { name, attrs, hidden, role } of cases) {
@@ -376,4 +378,31 @@ test('alternate names have the same files and sprite symbol as their glyph', asy
     for (const dir of ['svg', 'svg-pencil', 'svg-exact']) assert.equal(await read(`${dir}/${alias}.svg`), await read(`${dir}/${glyph}.svg`));
     assert.ok(symbol(alias) && symbol(alias) === symbol(glyph), alias);
   }
+});
+
+test('labelling: replaceIcons keeps role and aria-* of the element it replaces', () => {
+  const doc = { createElementNS: (_, tag) => ({ tag, attrs: {}, children: [], setAttribute(k, v) { this.attrs[k] = v; }, appendChild(c) { this.children.push(c); } }) };
+  const swap = (attrs, dataset = {}, opts = {}) => {
+    let out;
+    const all = { 'data-sketch-icon': 'trash', ...attrs };
+    const el = { dataset, attributes: Object.entries(all).map(([name, value]) => ({ name, value })), getAttribute: k => all[k] ?? null, replaceWith: s => { out = s; } };
+    lib.replaceIcons({ icons: lib.icons, ...opts, root: { ownerDocument: doc, querySelectorAll: () => [el] } });
+    return out.attrs;
+  };
+  const of = a => [a.role, a['aria-label'], a['aria-hidden']];
+  assert.deepEqual(of(swap({})), [undefined, undefined, 'true'], 'decorative by default');
+  assert.deepEqual(of(swap({ 'aria-label': 'Delete' })), ['img', 'Delete', undefined]);
+  assert.equal(swap({ 'aria-labelledby': 'x' })['aria-labelledby'], 'x');
+  assert.deepEqual(of(swap({ 'aria-hidden': 'true' })), [undefined, undefined, 'true']);
+  assert.deepEqual(of(swap({ 'aria-hidden': 'true' }, { title: 'Delete' })), ['img', 'Delete', undefined], 'data-title wins over aria-hidden');
+  assert.equal(swap({ id: 'a', onclick: 'x' }).onclick, undefined, 'only role and aria-* move');
+  assert.equal(swap({ 'aria-label': 'Delete' }, {}, { attrs: { 'data-x': '1' } })['data-x'], '1', 'attrs for all icons still apply');
+});
+
+test('labelling: the components entry and the plain files follow the same rules', async () => {
+  const { TrashIcon } = await import('../dist/react/shadcn.js');
+  assert.match(renderToStaticMarkup(h(TrashIcon)), /aria-hidden="true"/);
+  assert.match(renderToStaticMarkup(h(TrashIcon, { title: 'Delete' })), /role="img" aria-label="Delete"[^>]*><title>Delete<\/title>/);
+  assert.match(renderToStaticMarkup(h(TrashIcon, { 'aria-busy': true })), /aria-hidden="true"/);
+  for (const dir of ['svg', 'svg-pencil', 'svg-exact']) assert.match(await readFile(new URL(`../dist/${dir}/trash.svg`, import.meta.url), 'utf8'), /^<svg [^>]*aria-hidden="true"/);
 });

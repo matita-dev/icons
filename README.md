@@ -196,6 +196,23 @@ import '@matita/icons/pencil.css';
 
 Set the variable on the icon or on any parent; a transition or a script can drive it too. Without React, pass `draw: true` to `toSvg` or `createElement`, or add `data-draw` next to `data-sketch-icon`. `draw` renders each line as its own path, so leave it off where you don't animate.
 
+## Accessibility
+
+Icons are decorative by default: without a label the SVG is `aria-hidden="true"`, so screen readers skip it. That is right next to text that says the same thing.
+
+```jsx
+<button><Trash /> Delete</button>                  // text names the button, the icon stays hidden
+<button aria-label="Delete"><Trash /></button>     // icon-only: label the button, not the icon
+<CircleCheck title="Paid" />                       // an icon that carries meaning on its own
+```
+
+- `title`, `aria-label` or `aria-labelledby` makes the icon an image with that name (`role="img"`). `title` also shows a browser tooltip. A `<title>` passed as a child does not count.
+- Don't make an icon focusable or clickable by itself (`tabIndex`, `onClick`): put it in a `<button>` or `<a>`.
+- An icon that carries meaning needs a contrast of at least 3:1 with its background (WCAG 1.4.11). Thin lines look lighter than their colour, most of all in `pencil`: at 16px aim for 4.5:1, and 7:1 with `pencil`.
+- Keep `currentColor` where you can: it follows the text colour, also in Windows high-contrast themes. A fixed `color` does not.
+- If you animate with `--matita-draw`, turn the animation off under `prefers-reduced-motion` (see above).
+- With `replaceIcons`, use `data-title`, or put `aria-label` or another `aria-*` attribute on the element: it moves to the SVG. With the sprite, write the attributes yourself: `<svg aria-hidden="true"><use href="..." /></svg>`. With `<img>`, use `alt`.
+
 ## Add an icon
 
 Glyphs are drafting primitives on a 24 grid in `src/defs.js`:

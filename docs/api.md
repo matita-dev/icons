@@ -85,8 +85,13 @@ passed to the `<svg>` element (`aria-*`, `data-*`, `role`, `onClick`, `ref`, `id
 | `seed` (`MatitaIcon` only) | number | `0` | a different hand; `0` is the shipped drawing | Freeze the prop; the drawing for a given seed may change between releases |
 | `wobble` (`MatitaIcon` only) | number 0..1 | `1` | `0` = exact shapes, clamped | Freeze the prop |
 
-Accessibility default: with no `title` and no `aria-*`/`role` prop the svg is `aria-hidden="true"`; any `aria-label` or
-`aria-labelledby` makes it `role="img"`. Freeze.
+Accessibility, the same in every output (React, components entry, `toSvg`, `createElement`, `replaceIcons`). Freeze:
+
+- with no `title`, `aria-label`, `aria-labelledby` or `role` the svg is `aria-hidden="true"`. An empty label counts as none, and
+  other `aria-*` attributes (`aria-describedby`, `aria-busy`) do not expose the icon, because they do not name it;
+- `title`, `aria-label` or `aria-labelledby` makes it `role="img"` with that name; `title` also renders a `<title>` element;
+- `role`, `aria-hidden` and any other attribute you pass yourself are kept as passed;
+- `replaceIcons` moves `role` and `aria-*` from the element it replaces to the svg; `data-title` wins over `aria-hidden` there.
 
 Other React exports:
 
