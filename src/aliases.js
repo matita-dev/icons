@@ -11,6 +11,9 @@ export const ALIASES = {
   'chart-pie-2': 'chart-pie-slice',
   'prescription-2': 'prescription-sheet',
 
+  /* was a glyph of its own with the same picture, merged in 0.9.0: also stays for the whole 1.x line */
+  'shield-exclamation-point': 'shield-alert',
+
   /* spellings new code is likely to import */
   'chart-column': 'chart-bar',
   'chart-column-increasing': 'chart-bar',
