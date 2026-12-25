@@ -2,7 +2,7 @@
 
 Everything `@matita/icons` exposes, and how stable each part is. This is the list the 1.0 version policy
 (README, "Versioning") applies to. Checked against `package.json` and the built `dist/` of 0.7.0 plus the
-unreleased changes on `main` (848 glyphs, 132 alternate names, 337 components-entry components).
+unreleased changes on `main` (848 glyphs, 213 alternate names, 337 components-entry components).
 
 Status column:
 
@@ -51,7 +51,7 @@ Anything not in `exports` (for example other `@matita/icons/dist/...` paths, `sr
 |---|---|
 | A glyph name is lowercase kebab-case, ASCII letters, digits and `-`; it is the key in `icons`, `names`, `icons.json`, `keywords.json`, the file name in the SVG folders and the sprite symbol id | Freeze |
 | Each glyph is exported as `PascalCase` and `PascalCaseIcon` from the main, React and (where listed) components entries (`arrow-right` is `ArrowRight` and `ArrowRightIcon`; digits stay, so `heading-1` is `Heading1`) | Freeze |
-| An alternate name (`ALIASES`, 132 today) is exported as `X` and `XIcon`, accepted by `<MatitaIcon name>`, `replaceIcons({ aliases })` and the `MatitaIconName` type; it has the same SVG files and sprite id as its glyph, but no `icons[...]` entry of its own (look it up through `ALIASES`) | Freeze |
+| An alternate name (`ALIASES`, 213 today) is exported as `X` and `XIcon`, accepted by `<MatitaIcon name>`, `replaceIcons({ aliases })` and the `MatitaIconName` type; it has the same SVG files and sprite id as its glyph, but no `icons[...]` entry of its own (look it up through `ALIASES`) | Freeze |
 | `APPROXIMATE_ALIASES` marks aliases whose glyph is the closest match, not the same drawing | Freeze the export; membership may change |
 | A glyph name may not equal an alternate name (lint fails the build); `aliases`, `approximateAliases` and `mirror` are reserved and can never be glyph names | Freeze |
 | Existing glyph names stay valid forever (a rename keeps the old name as an alias) | Freeze |
